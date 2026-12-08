@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>서몬펫 (SummonPet) — 우리 집 반려동물을 내 모니터 위로 소환하는 16비트 3D 픽셀 동반자</title>
+    <meta name="description" content="강아지·고양이·앵무새·토끼·햄스터 5종 74품종! 함께 사는 아이부터 무지개 다리를 건넌 아이까지 사진 1~4장으로 소환하세요. 월정액 구독 없음 · 한 번 소환하면 영구 보존." />
+
+    <!-- SNS / KakaoTalk / X / Discord / Facebook Rich Preview Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yonggunyoung.github.io/summonpet/" />
+    <meta property="og:site_name" content="서몬펫 (SummonPet)" />
+    <meta property="og:title" content="서몬펫 (SummonPet) — 우리 집 반려동물을 내 모니터 위로 소환" />
+    <meta property="og:description" content="5종 74품종 리얼 3D 픽셀 · 사진 1~4장 로컬 무료 소환 · 종별 맞춤 간식(육포/츄르/조 이삭) · 월정액 구독 없음 · 풀스크린 게임 0% 절전" />
+    <meta property="og:image" content="https://yonggunyoung.github.io/summonpet/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="서몬펫 (SummonPet) — 16비트 3D 픽셀 반려동물 소환" />
+    <meta name="twitter:description" content="월정액 구독 없음 · 5종 74품종 · 사진으로 내 아이를 PC/모바일 화면 위로 영구 소환" />
+    <meta name="twitter:image" content="https://yonggunyoung.github.io/summonpet/og-cover.png" />
+    <meta name="theme-color" content="#f7f3ec" />
+
+    <style>
+      :root {
+        --bg: #f7f3ec;
+        --ink: #26211e;
+        --muted: #6c6159;
+        --card: #fffdf9;
+        --accent: #d99b38;
+        --accent-dark: #26211e;
+        --green-bg: #eef7f1;
+        --green-ink: #1f4d32;
+        --night: #221e2e;
+        --border: rgba(38, 33, 30, 0.12);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 68px; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+      nav { display: flex; gap: 16px; font-size: 13.5px; }
+      nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+      nav a:hover { color: var(--ink); }
+      .hero { text-align: center; padding: 40px 8px 24px; }
+      .badge {
+        display: inline-block;
+        background: #26211e;
+        color: #f3d48c;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      .trust-pill {
+        display: inline-block;
+        background: var(--green-bg);
+        color: var(--green-ink);
+        border: 1px solid rgba(46, 111, 73, 0.3);
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 15px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(28px, 4.6vw, 46px);
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+      }
+      .lead {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .cta-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        border: 1.5px solid var(--border);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+      .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(38, 33, 30, 0.1); }
+      .btn.primary { background: var(--accent-dark); color: #f7f3ec; border-color: var(--accent-dark); }
+      .btn.gold { background: #e5b85b; color: #26211e; border-color: #d6a647; }
+      .hero-visual {
+        margin: 0 auto;
+        max-width: 920px;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 2px solid rgba(38, 33, 30, 0.12);
+        box-shadow: 0 18px 44px rgba(38, 33, 30, 0.12);
+      }
+      .hero-visual img { display: block; width: 100%; height: auto; }
+      .dual-banner {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .story-card {
+        border-radius: 20px;
+        padding: 22px 24px;
+        border: 1.5px solid var(--border);
+      }
+      .story-card.living { background: #fffdf9; }
+      .story-card.rainbow { background: var(--night); color: #f7f3ec; border-color: rgba(245, 214, 136, 0.3); }
+      .story-card.rainbow p { color: #d5cde6; }
+      .story-card h2 { margin: 0 0 8px; font-size: 19px; }
+      .story-card p { margin: 0; font-size: 14px; color: var(--muted); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .card {
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .price-card {
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .price-card.featured {
+        border: 2px solid #c5892b;
+        background: #fffaf0;
+      }
+      .price-tag { font-size: 26px; font-weight: 800; margin: 8px 0 4px; color: #26211e; }
+      .price-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+      .price-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: #473d36; }
+      .price-list li { margin-bottom: 5px; }
+      .creator-box {
+        margin-top: 24px;
+        background: #26211e;
+        color: #f7f3ec;
+        border-radius: 20px;
+        padding: 22px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .creator-box code {
+        background: rgba(255, 255, 255, 0.12);
+        color: #f5d688;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+      footer {
+        margin-top: 52px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      footer a { color: var(--ink); text-decoration: none; font-weight: 600; margin-right: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">🐾 서몬펫 <span style="font-weight: 500; color: var(--muted); font-size: 14px;">SummonPet v2.4.2</span></div>
+        <nav>
+          <a href="#pricing">가격 (무구독)</a>
+          <a href="#creator">OBS 방송</a>
+          <a href="./support.html">지원 / FAQ</a>
+          <a href="./privacy.html">개인정보처리방침</a>
+          <a href="./terms.html">이용약관</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="badge">5 SPECIES · 74 BREEDS · 16-BIT 3D PIXEL COMPANION</span><br />
+        <span class="trust-pill">✓ 월정액 구독 없음 · 자동 결제 없음 · 한 번 소환한 내 아이 영구 보존</span>
+        <h1>우리 집 반려동물을 화면 위로<br />16비트 3D 픽셀 동반자, 서몬펫</h1>
+        <p class="lead">
+          강아지·고양이·앵무새·토끼·햄스터 5종 74품종을 실제 주둥이·부리·날개·코트 패턴까지 3D WebGL SDF로 구현했습니다.
+          사진 1~4장으로 우리 아이를 소환해 PC 작업표시줄·창틀·모바일 위젯·키보드에서 매일 함께하세요.
+        </p>
+        <div class="cta-grid">
+          <a class="btn primary" href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer">🎮 Steam (PC 정식판 &amp; 무료 Demo)</a>
+          <a class="btn gold" href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer">🌐 Chrome / Edge 무료 확장 바로 체험</a>
+          <a class="btn" href="https://apps.microsoft.com" target="_blank" rel="noopener noreferrer">🪟 Microsoft Store (Windows)</a>
+          <a class="btn" href="https://play.google.com" target="_blank" rel="noopener noreferrer">🤖 Google Play (Android)</a>
+          <a class="btn" href="https://apps.apple.com" target="_blank" rel="noopener noreferrer">🍎 App Store (iPhone)</a>
+        </div>
+
+        <div class="hero-visual">
+          <img src="./og-cover.png" alt="서몬펫 5종 74품종 16비트 3D 픽셀 반려동물 실행 화면 (시바견 육포, 왕관앵무 비행, 브리티시 숏헤어)" width="1200" height="630" />
+        </div>
+      </section>
+
+      <section class="dual-banner">
+        <div class="story-card living">
+          <h2>🐶 지금 함께 사는 우리 집 아이를 모니터로</h2>
+          <p>
+            강아지에겐 훈제 육포와 뼈다귀를, 앵무새에겐 조 이삭과 자유 비행을, 고양이에겐 츄르와 180° 공중 착지 파쿠르를!
+            실제 반려동물 사진을 올려 털 색·얼룩·오드아이까지 직접 복원하고 공부·재택근무 옆자리에 앉혀두세요.
+          </p>
+        </div>
+        <div class="story-card rainbow">
+          <h2>🌈 무지개 다리를 건넌 아이, 조용히 내 곁에</h2>
+          <p>
+            그리운 아이의 사진 한 장으로 작은 천사 링을 두른 픽셀 동반자를 소환하고, 차분한 별빛 편지함에 오늘의 안부를 적어둘 수 있습니다.
+            구독료가 없어 한 번 소환한 아이는 절대 삭제되지 않고 영원히 내 기기에 남습니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>🦴 고양이 틀 돌려막기 NO · 진짜 3D 해부학</h3>
+          <p>시바·코기·셰퍼드·퍼그·왕관앵무·홀랜드롭·정글리안 햄스터까지 종별 두개골, 돌출 주둥이, 곡선 부리, 15종 전용 코트 패턴을 구현했습니다.</p>
+        </div>
+        <div class="card">
+          <h3>📸 100% 기기 내 무료 사진 소환 + 3D 페인터</h3>
+          <p>무료 로컬 멀티뷰 분석은 서버 업로드 0%! 내 브라우저 메모리에서만 분석하며 360° 턴테이블 붓으로 점·양말 무늬를 직접 그려 넣습니다.</p>
+        </div>
+        <div class="card">
+          <h3>🛡️ 집지키기 디펜스 &amp; 5채널 ASMR</h3>
+          <p>바퀴벌레와 수상한 그림자로부터 내 집사를 지키는 지속형 집지키기 타워 디펜스와 빗소리·골골송·벽난로 ASMR 집중 스튜디오를 담았습니다.</p>
+        </div>
+        <div class="card">
+          <h3>⚡ 풀스크린 게임 0% CPU · 프라이버시 최우선</h3>
+          <p>회원가입·키로그·창 제목 수집 0%. 풀스크린 게임이나 영상이 켜지면 자동으로 오버레이 렌더링을 0% 일시정지해 프레임을 지켜줍니다.</p>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <strong>무료 체험 (Starter)</strong>
+            <div class="price-tag">₩0</div>
+            <div class="price-sub">회원가입 없음 · 카드 등록 없음</div>
+            <ul class="price-list">
+              <li>5종 기본 품종 &amp; 종별 맞춤 간식</li>
+              <li>무료 로컬 사진 멀티뷰 스캔 + 3D 페인터</li>
+              <li>첫 소환 반려동물 평생 영구 보존</li>
+              <li>Chrome / Edge 웹 확장 무료</li>
+            </ul>
+          </div>
+        </div>
+        <div class="price-card featured">
+          <div>
+            <strong>⭐ 평생 소장판 (Lifetime Full)</strong>
+            <div class="price-tag">₩12,900</div>
+            <div class="price-sub">단 1회 결제 · 월정액 자동결제 절대 없음</div>
+            <ul class="price-list">
+              <li>5종 74품종 전체 영구 해금</li>
+              <li>다마리 동반자 슬롯 &amp; Pro AI 소환권 2회</li>
+              <li>집중 룸 · 5채널 ASMR · 무한 집지키기</li>
+              <li>OBS 투명 방송 오버레이 &amp; 크리에이터 수익화 허가</li>
+            </ul>
+          </div>
+        </div>
+        <div class="price-card">
+          <div>
+            <strong>🌈 평생 올인원 컬렉션 (All-in-One)</strong>
+            <div class="price-tag">₩17,900</div>
+            <div class="price-sub">단 1회 결제 · 모든 테마 DLC 포함 (27% 절약)</div>
+            <ul class="price-list">
+              <li>평생 소장판 모든 혜택 영구 포함</li>
+              <li>무지개 별빛 정원 &amp; 추억 DLC 팩 영구 포함</li>
+              <li>아늑한 계절 룸 3종(벚꽃·다다미·로프트) DLC</li>
+              <li>Pro AI 멀티뷰 소환권 4회 (각 3회 재스캔 보장)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="creator" class="creator-box">
+        <div>
+          <div style="font-size: 17px; font-weight: 800; margin-bottom: 6px;">🎥 스트리머 · 유튜버 OBS 투명 오버레이 1분 연동</div>
+          <div style="font-size: 13.5px; color: #d9cfc4;">
+            크로마키 없이 OBS 브라우저 소스에 <code>http://127.0.0.1:47821/overlay.html?obs=1</code> 만 입력하면 방송 구석에 내 반려동물이 바로 나타납니다.
+            유튜브·치지직·트위치 수익화 방송 송출을 공식 환영합니다!
+          </div>
+        </div>
+        <a class="btn gold" href="./support.html">OBS 설정 &amp; FAQ 보기 →</a>
+      </section>
+
+      <footer>
+        <div>© 2026 SummonPet Studio. All rights reserved.</div>
+        <div>
+          <a href="./privacy.html">개인정보처리방침 (Privacy)</a>
+          <a href="./terms.html">이용약관 (Terms)</a>
+          <a href="./support.html">고객 지원 (Support)</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

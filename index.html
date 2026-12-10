@@ -3,23 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>서몬펫 (SummonPet) — 우리 집 반려동물을 내 모니터 위로 소환하는 16비트 3D 픽셀 동반자</title>
-    <meta name="description" content="강아지·고양이·앵무새·토끼·햄스터 5종 74품종! 함께 사는 아이부터 무지개 다리를 건넌 아이까지 사진 1~4장으로 소환하세요. 월정액 구독 없음 · 한 번 소환하면 영구 보존." />
+    <title>서몬펫 (SummonPet) — 폰·PC 화면 위 16비트 3D 픽셀 반려동물 (월정액 구독 없음)</title>
+    <meta name="description" content="새벽 아기방 홈캠 옆에서 같이 잠들고, 카톡 타자 칠 때 키보드 위에서 앞발로 다다다! 강아지·고양이·앵무새·토끼·햄스터 5종 74품종을 사진 한 장으로 소환하세요. Microsoft Store 정식 출시(₩12,400) · Android · Edge 확장 지원." />
+    <meta name="keywords" content="서몬펫, SummonPet, 바탕화면 고양이, 화면 위 고양이, 키보드 고양이, 봉고캣, 데스크톱 펫, 안드로이드 플로팅 펫, 위젯 고양이, 반려동물 픽셀, 무지개 다리 반려동물, 시바견 바탕화면, 왕관앵무" />
+    <link rel="canonical" href="https://yonggunyoung.github.io/summonpet/" />
 
     <!-- SNS / KakaoTalk / X / Discord / Facebook Rich Preview Card -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yonggunyoung.github.io/summonpet/" />
     <meta property="og:site_name" content="서몬펫 (SummonPet)" />
-    <meta property="og:title" content="서몬펫 (SummonPet) — 우리 집 반려동물을 내 모니터 위로 소환" />
-    <meta property="og:description" content="5종 74품종 리얼 3D 픽셀 · 사진 1~4장 로컬 무료 소환 · 종별 맞춤 간식(육포/츄르/조 이삭) · 월정액 구독 없음 · 풀스크린 게임 0% 절전" />
+    <meta property="og:title" content="서몬펫 (SummonPet) — 폰·PC 화면 위 60fps 3D 픽셀 반려동물" />
+    <meta property="og:description" content="아기방 홈캠 옆에서 같이 자고, 카톡 타자 칠 때 키보드 위에서 다다다! 5종 74품종 · 월정액 구독 없음 · Microsoft Store 정식 출시(₩12,400)" />
     <meta property="og:image" content="https://yonggunyoung.github.io/summonpet/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="서몬펫 (SummonPet) — 16비트 3D 픽셀 반려동물 소환" />
-    <meta name="twitter:description" content="월정액 구독 없음 · 5종 74품종 · 사진으로 내 아이를 PC/모바일 화면 위로 영구 소환" />
+    <meta name="twitter:description" content="월정액 구독 없음 · 5종 74품종 · Microsoft Store 정식 출시(₩12,400) · 브라우저 3초 무료 체험" />
     <meta name="twitter:image" content="https://yonggunyoung.github.io/summonpet/og-cover.png" />
     <meta name="theme-color" content="#f7f3ec" />
+
+    <!-- Google & Naver Rich Search Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "서몬펫 (SummonPet)",
+        "alternateName": "SummonPet 16-bit 3D Pixel Pet Companion",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Windows 10, Windows 11, Android, Web",
+        "softwareVersion": "2.4.9",
+        "url": "https://yonggunyoung.github.io/summonpet/",
+        "downloadUrl": "https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR",
+        "image": "https://yonggunyoung.github.io/summonpet/og-cover.png",
+        "description": "강아지·고양이·앵무새·토끼·햄스터 5종 74품종을 사진 한 장으로 소환해 Windows PC와 Android 화면·키보드·위젯 위에서 60fps로 함께하는 무구독 16비트 3D 픽셀 반려동물 앱.",
+        "offers": {
+          "@type": "Offer",
+          "price": "12400",
+          "priceCurrency": "KRW",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "SummonPet Studio",
+          "email": "tripnavikr@gmail.com"
+        }
+      }
+    </script>
 
     <style>
       :root {
@@ -29,12 +60,15 @@
         --card: #fffdf9;
         --accent: #d99b38;
         --accent-dark: #26211e;
+        --blue: #2563eb;
+        --blue-dark: #1d4ed8;
         --green-bg: #eef7f1;
-        --green-ink: #1f4d32;
-        --night: #221e2e;
+        --green-ink: #166534;
+        --night: #1f1b2c;
         --border: rgba(38, 33, 30, 0.12);
       }
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
         background: var(--bg);
@@ -42,49 +76,59 @@
         font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
         line-height: 1.65;
       }
-      .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 68px; }
+      .top-bar {
+        background: #18181b;
+        color: #fef3c7;
+        text-align: center;
+        padding: 9px 14px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .top-bar a { color: #fde047; text-decoration: underline; margin-left: 6px; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 68px; }
       header {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 12px;
-        padding-bottom: 18px;
+        padding-bottom: 16px;
         border-bottom: 1px solid var(--border);
       }
       .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-      nav { display: flex; gap: 16px; font-size: 13.5px; }
+      nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
       nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
       nav a:hover { color: var(--ink); }
-      .hero { text-align: center; padding: 40px 8px 24px; }
+      .hero { text-align: center; padding: 34px 4px 20px; }
       .badge {
         display: inline-block;
         background: #26211e;
         color: #f3d48c;
-        font-size: 12px;
-        font-weight: 700;
+        font-size: 11.5px;
+        font-weight: 800;
         padding: 5px 14px;
         border-radius: 999px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
       .trust-pill {
         display: inline-block;
         background: var(--green-bg);
         color: var(--green-ink);
-        border: 1px solid rgba(46, 111, 73, 0.3);
+        border: 1px solid rgba(22, 101, 52, 0.28);
         font-size: 12.5px;
-        font-weight: 700;
+        font-weight: 800;
         padding: 6px 15px;
         border-radius: 999px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
       h1 {
         margin: 0 0 14px;
-        font-size: clamp(28px, 4.6vw, 46px);
+        font-size: clamp(27px, 4.5vw, 46px);
         line-height: 1.2;
         letter-spacing: -0.03em;
       }
       .lead {
-        max-width: 680px;
+        max-width: 710px;
         margin: 0 auto 24px;
         color: var(--muted);
         font-size: 15.5px;
@@ -94,40 +138,84 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 10px;
-        margin-bottom: 28px;
+        margin-bottom: 18px;
       }
       .btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
-        padding: 12px 18px;
+        padding: 13px 20px;
         border-radius: 14px;
         text-decoration: none;
-        font-weight: 700;
-        font-size: 14px;
+        font-weight: 800;
+        font-size: 14.5px;
         border: 1.5px solid var(--border);
         background: var(--card);
         color: var(--ink);
         cursor: pointer;
         transition: transform 0.14s ease, box-shadow 0.14s ease;
       }
-      .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(38, 33, 30, 0.1); }
-      .btn.primary { background: var(--accent-dark); color: #f7f3ec; border-color: var(--accent-dark); }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(38, 33, 30, 0.14); }
+      .btn.msstore {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #ffffff;
+        border-color: #1e40af;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+      }
       .btn.gold { background: #e5b85b; color: #26211e; border-color: #d6a647; }
-      .hero-visual {
+      .btn.green { background: #16a34a; color: #ffffff; border-color: #15803d; }
+      .btn.primary { background: var(--accent-dark); color: #f7f3ec; border-color: var(--accent-dark); }
+      .sub-links {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin: 0 auto 26px;
+        max-width: 740px;
+      }
+      .sub-links a { color: #9c6713; font-weight: 700; text-decoration: underline; }
+      .video-stage {
         margin: 0 auto;
         max-width: 920px;
         border-radius: 22px;
         overflow: hidden;
-        border: 2px solid rgba(38, 33, 30, 0.12);
-        box-shadow: 0 18px 44px rgba(38, 33, 30, 0.12);
+        background: #10121a;
+        border: 2px solid rgba(38, 33, 30, 0.15);
+        box-shadow: 0 20px 46px rgba(38, 33, 30, 0.16);
       }
-      .hero-visual img { display: block; width: 100%; height: auto; }
+      .video-stage video { display: block; width: 100%; height: auto; background: #10121a; }
+      .video-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 18px;
+        background: #18181b;
+        color: #f4f4f5;
+        font-size: 13px;
+      }
+      .android-banner {
+        margin-top: 28px;
+        background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+        border: 2px solid rgba(22, 163, 74, 0.35);
+        border-radius: 22px;
+        padding: 24px 26px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: center;
+      }
+      @media (max-width: 720px) {
+        .android-banner { grid-template-columns: 1fr; }
+      }
+      .android-banner h2 { margin: 0 0 6px; font-size: 20px; color: #14532d; }
+      .android-banner p { margin: 0; font-size: 14px; color: #166534; }
+      .step-btns { display: flex; flex-wrap: wrap; gap: 10px; }
       .dual-banner {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
         gap: 14px;
-        margin-top: 28px;
+        margin-top: 24px;
       }
       .story-card {
         border-radius: 20px;
@@ -167,12 +255,14 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        gap: 16px;
       }
       .price-card.featured {
-        border: 2px solid #c5892b;
-        background: #fffaf0;
+        border: 2px solid #2563eb;
+        background: #f8fbff;
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.1);
       }
-      .price-tag { font-size: 26px; font-weight: 800; margin: 8px 0 4px; color: #26211e; }
+      .price-tag { font-size: 28px; font-weight: 800; margin: 8px 0 4px; color: #26211e; }
       .price-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
       .price-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: #473d36; }
       .price-list li { margin-bottom: 5px; }
@@ -196,7 +286,7 @@
         font-size: 13px;
       }
       footer {
-        margin-top: 52px;
+        margin-top: 48px;
         padding-top: 22px;
         border-top: 1px solid var(--border);
         display: flex;
@@ -210,117 +300,158 @@
     </style>
   </head>
   <body>
+    <div class="top-bar">
+      🎉 Windows PC 정식판 Microsoft Store 출시 완료 (₩12,400 · 구독 없음)
+      <a href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer">지금 바로 구매 →</a>
+    </div>
+
     <div class="wrap">
       <header>
-        <div class="brand">🐾 서몬펫 <span style="font-weight: 500; color: var(--muted); font-size: 14px;">SummonPet v2.4.2</span></div>
+        <div class="brand">🐾 서몬펫 <span style="font-weight: 500; color: var(--muted); font-size: 14px;">SummonPet</span></div>
         <nav>
+          <a href="./play/">3초 무료 체험</a>
+          <a href="#android-beta">Android 베타</a>
           <a href="#pricing">가격 (무구독)</a>
           <a href="#creator">OBS 방송</a>
           <a href="./support.html">지원 / FAQ</a>
-          <a href="./privacy.html">개인정보처리방침</a>
-          <a href="./terms.html">이용약관</a>
         </nav>
       </header>
 
       <section class="hero">
-        <span class="badge">5 SPECIES · 74 BREEDS · 16-BIT 3D PIXEL COMPANION</span><br />
-        <span class="trust-pill">✓ 월정액 구독 없음 · 자동 결제 없음 · 한 번 소환한 내 아이 영구 보존</span>
-        <h1>우리 집 반려동물을 화면 위로<br />16비트 3D 픽셀 동반자, 서몬펫</h1>
+        <span class="badge">5 SPECIES · 74 BREEDS · 60FPS 3D PIXEL COMPANION</span><br />
+        <span class="trust-pill">✓ 월정액 구독 없음 · 자동 결제 없음 · 한 번 입양하면 평생 소장</span>
+        <h1>아기방 홈캠 옆에서 같이 자고,<br />타자 칠 때 다다다! 화면 위 3D 펫</h1>
         <p class="lead">
-          강아지·고양이·앵무새·토끼·햄스터 5종 74품종을 실제 주둥이·부리·날개·코트 패턴까지 3D WebGL SDF로 구현했습니다.
-          사진 1~4장으로 우리 아이를 소환해 PC 작업표시줄·창틀·모바일 위젯·키보드에서 매일 함께하세요.
+          강아지·고양이·앵무새·토끼·햄스터 <strong>5종 74품종</strong>을 사진 한 장으로 소환하세요.
+          PC 바탕화면·창틀·OBS 방송부터 갤럭시 홈 화면 위젯 위·카톡 키보드 위까지 60fps로 함께 살아 숨 쉽니다.
         </p>
+
         <div class="cta-grid">
-          <a class="btn primary" href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">⬇️ Windows PC 무료 체험 (포터블 · v2.4.2)</a>
-          <a class="btn gold" href="https://microsoftedge.microsoft.com/addons/detail/ogephgablpljanmbkflhjplngbgjjgno" target="_blank" rel="noopener noreferrer">🧩 Edge 확장 무료 설치 (공식 출시!)</a>
-          <a class="btn" href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-Setup-2.4.2.exe">🪟 Windows 설치형 (Setup)</a>
-        </div>
-        <div style="font-size: 12px; color: var(--muted); margin: -16px auto 22px; max-width: 680px;">
-          💡 <strong>Windows 실행 팁:</strong> 1인 개발자 초기 배포판으로 Windows 보호 창이 뜨면 <em>[추가 정보] → [실행]</em>을 눌러 바로 실행할 수 있습니다. (바이러스·키로그·수집 0%)<br />
-          ✅ <strong>Microsoft Edge 확장 공식 출시 완료!</strong> · ⏳ Microsoft Store 정식판 · Chrome 확장 · Google Play (안드로이드 베타 통과!) 순차 공개 중 —
-          <a href="mailto:tripnavikr@gmail.com?subject=%5B%EC%84%9C%EB%AA%AC%ED%8E%AB%5D%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EB%B0%8F%20%EB%AC%B8%EC%9D%98" style="color: #9c6713; font-weight: 700;">출시 알림 / 문의</a>
+          <a class="btn msstore" href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer">
+            🪟 Windows PC 정식판 구매 (₩12,400 · MS Store)
+          </a>
+          <a class="btn gold" href="./play/">
+            🎮 설치 없이 3초 웹 무료 체험하기
+          </a>
+          <a class="btn green" href="#android-beta">
+            📱 갤럭시/Android 3D 화면 펫 설치
+          </a>
+          <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/ogephgablpljanmbkflhjplngbgjjgno" target="_blank" rel="noopener noreferrer">
+            🧩 Edge 확장 무료 설치
+          </a>
         </div>
 
-        <div class="hero-visual">
-          <img src="./og-cover.png" alt="서몬펫 5종 74품종 16비트 3D 픽셀 반려동물 실행 화면 (시바견 육포, 왕관앵무 비행, 브리티시 숏헤어)" width="1200" height="630" />
+        <div class="sub-links">
+          ✅ <strong>Microsoft Store 정식 판매 중</strong> · ✅ <strong>Edge 확장 공식 출시</strong> · 📱 <strong>Android v2.4.9 오픈 베타 진행 중</strong> ·
+          <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows 포터블 체험판 (.exe)</a>
+        </div>
+
+        <div class="video-stage">
+          <video controls autoplay muted loop playsinline poster="./og-cover.png" preload="metadata">
+            <source src="./summonpet-viral-trailer-16x9.mp4" type="video/mp4" />
+          </video>
+          <div class="video-bar">
+            <span>🎬 실제 앱 60fps 3D-to-Pixel 구동 영상 (아기방 홈캠 · 카톡 타자 다다다 · 위젯 선반 · 74품종)</span>
+            <a href="./summonpet-viral-shorts-9x16.mp4" download style="color: #fde047; font-weight: 700; text-decoration: none;">📱 세로 숏폼 영상 받기</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Android Beta 2-Step Funnel (Converts Mobile Visitors -> Play Closed Testers!) -->
+      <section id="android-beta" class="android-banner">
+        <div>
+          <h2>📱 갤럭시 · Android 화면 위 3D 펫 (v2.4.9 무료 베타 참여)</h2>
+          <p>
+            홈 화면 위젯 위에 턱! 올라타고, 카톡 타자 칠 때 앞발로 다다다 반응하며, 꾹 누르면 간식·포즈·선반·터치 통과까지 바로 설정!<br />
+            아래 <strong>① 그룹 가입 → ② Play 스토어 설치</strong> 순서로 10초 만에 바로 설치하실 수 있습니다.
+          </p>
+        </div>
+        <div class="step-btns">
+          <a class="btn primary" href="https://groups.google.com/g/summonpet-android-testers" target="_blank" rel="noopener noreferrer">① 테스터 그룹 가입</a>
+          <a class="btn green" href="https://play.google.com/apps/testing/com.mochinyang.app" target="_blank" rel="noopener noreferrer">② Play 스토어 설치 →</a>
         </div>
       </section>
 
       <section class="dual-banner">
         <div class="story-card living">
-          <h2>🐶 지금 함께 사는 우리 집 아이를 모니터로</h2>
+          <h2>🐶 지금 함께 사는 우리 집 아이를 화면 위로</h2>
           <p>
-            강아지에겐 훈제 육포와 뼈다귀를, 앵무새에겐 조 이삭과 자유 비행을, 고양이에겐 츄르와 180° 공중 착지 파쿠르를!
-            실제 반려동물 사진을 올려 털 색·얼룩·오드아이까지 직접 복원하고 공부·재택근무 옆자리에 앉혀두세요.
+            새벽 육아·야근 옆자리에 조용히 와서 같이 잠들고, 타자 칠 때 키보드 위에서 앞발을 톡톡!
+            강아지에겐 육포를, 앵무새에겐 조 이삭과 비행을, 고양이에겐 츄르와 180° 공중제비 착지를 선물하세요.
           </p>
         </div>
         <div class="story-card rainbow">
-          <h2>🌈 무지개 다리를 건넌 아이, 조용히 내 곁에</h2>
+          <h2>🌈 무지개 다리를 건넌 아이, 영원히 내 곁에</h2>
           <p>
-            그리운 아이의 사진 한 장으로 작은 천사 링을 두른 픽셀 동반자를 소환하고, 차분한 별빛 편지함에 오늘의 안부를 적어둘 수 있습니다.
-            구독료가 없어 한 번 소환한 아이는 절대 삭제되지 않고 영원히 내 기기에 남습니다.
+            그리운 아이의 사진 한 장으로 작은 천사 링을 두른 픽셀 동반자를 소환하고, 별빛 편지함에 오늘의 안부를 남겨둘 수 있습니다.
+            월정액 구독이 없어 한 번 소환한 아이는 절대 삭제되지 않고 영원히 내 기기에 남습니다.
           </p>
         </div>
       </section>
 
       <section class="grid">
         <div class="card">
-          <h3>🦴 고양이 틀 돌려막기 NO · 진짜 3D 해부학</h3>
-          <p>시바·코기·셰퍼드·퍼그·왕관앵무·홀랜드롭·정글리안 햄스터까지 종별 두개골, 돌출 주둥이, 곡선 부리, 15종 전용 코트 패턴을 구현했습니다.</p>
+          <h3>📐 내 화면 위젯·공백에 선반 직접 맞추기</h3>
+          <p>안드로이드에서 하단 독 아이콘을 피하고, 실제 위젯 윗선이나 빈 공백에 선반을 맞춰 산책합니다. 1탭 [터치 통과]로 오터치 0%!</p>
         </div>
         <div class="card">
           <h3>📸 100% 기기 내 무료 사진 소환 + 3D 페인터</h3>
-          <p>무료 로컬 멀티뷰 분석은 서버 업로드 0%! 내 브라우저 메모리에서만 분석하며 360° 턴테이블 붓으로 점·양말 무늬를 직접 그려 넣습니다.</p>
+          <p>사진 서버 전송 0%! 내 기기에서 바로 분석하고 360° 턴테이블 붓으로 점·양말·오드아이까지 직접 그려 넣을 수 있습니다.</p>
         </div>
         <div class="card">
           <h3>🛡️ 집지키기 디펜스 &amp; 5채널 ASMR</h3>
-          <p>바퀴벌레와 수상한 그림자로부터 내 집사를 지키는 지속형 집지키기 타워 디펜스와 빗소리·골골송·벽난로 ASMR 집중 스튜디오를 담았습니다.</p>
+          <p>바퀴벌레와 수상한 그림자로부터 집사를 지키는 미니 디펜스와 빗소리·골골송·벽난로 5채널 집중 ASMR 스튜디오를 담았습니다.</p>
         </div>
         <div class="card">
           <h3>⚡ 풀스크린 게임 0% CPU · 프라이버시 최우선</h3>
-          <p>회원가입·키로그·창 제목 수집 0%. 풀스크린 게임이나 영상이 켜지면 자동으로 오버레이 렌더링을 0% 일시정지해 프레임을 지켜줍니다.</p>
+          <p>회원가입·키로그·광고 추적 0%. 풀스크린 게임·영상이 켜지면 PC 오버레이를 자동으로 0% 절전해 프레임을 지켜줍니다.</p>
         </div>
       </section>
 
       <section id="pricing" class="pricing-grid">
         <div class="price-card">
           <div>
-            <strong>무료 체험 (Starter)</strong>
+            <strong>무료 체험 (웹 · Edge · Android 베타)</strong>
             <div class="price-tag">₩0</div>
             <div class="price-sub">회원가입 없음 · 카드 등록 없음</div>
             <ul class="price-list">
-              <li>5종 기본 품종 &amp; 종별 맞춤 간식</li>
-              <li>무료 로컬 사진 멀티뷰 스캔 + 3D 페인터</li>
-              <li>첫 소환 반려동물 평생 영구 보존</li>
-              <li>Chrome / Edge 웹 확장 무료</li>
+              <li>5종 19개 기본 품종 &amp; 종별 맞춤 간식</li>
+              <li>무료 로컬 사진 분석 + 3D 페인터</li>
+              <li>브라우저 3초 체험 &amp; Edge 확장 무료</li>
+              <li>Android 60fps 3D 화면 펫 무료 체험</li>
             </ul>
           </div>
+          <a class="btn" href="./play/">지금 3초 만에 무료 체험 →</a>
         </div>
+
         <div class="price-card featured">
           <div>
-            <strong>⭐ 평생 소장판 (Lifetime Full)</strong>
-            <div class="price-tag">₩12,900</div>
-            <div class="price-sub">단 1회 결제 · 월정액 자동결제 절대 없음</div>
+            <strong>⭐ Windows PC 평생 소장판 (MS Store)</strong>
+            <div class="price-tag">₩12,400</div>
+            <div class="price-sub">단 1회 영구 결제 · 월정액 자동결제 절대 없음</div>
             <ul class="price-list">
-              <li>5종 74품종 전체 영구 해금</li>
-              <li>다마리 동반자 슬롯 &amp; Pro AI 소환권 2회</li>
+              <li><strong>5종 74품종 전체 영구 해금</strong></li>
+              <li>PC 작업표시줄·창틀·모니터 파쿠르 &amp; 츄르 놀이</li>
               <li>집중 룸 · 5채널 ASMR · 무한 집지키기</li>
-              <li>OBS 투명 방송 오버레이 &amp; 크리에이터 수익화 허가</li>
+              <li>OBS 투명 방송 오버레이 &amp; 수익화 송출 허가</li>
             </ul>
           </div>
+          <a class="btn msstore" href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer">🪟 Microsoft Store에서 바로 구매 →</a>
         </div>
+
         <div class="price-card">
           <div>
-            <strong>🌈 평생 올인원 컬렉션 (All-in-One)</strong>
-            <div class="price-tag">₩17,900</div>
-            <div class="price-sub">단 1회 결제 · 모든 테마 DLC 포함 (27% 절약)</div>
+            <strong>🌈 Android 평생 소장판 &amp; 올인원 DLC</strong>
+            <div class="price-tag">₩12,900 ~</div>
+            <div class="price-sub">단 1회 Google Play 인앱 결제 · 영구 소장</div>
             <ul class="price-list">
-              <li>평생 소장판 모든 혜택 영구 포함</li>
-              <li>무지개 별빛 정원 &amp; 추억 DLC 팩 영구 포함</li>
-              <li>아늑한 계절 룸 3종(벚꽃·다다미·로프트) DLC</li>
-              <li>Pro AI 멀티뷰 소환권 4회 (각 3회 재스캔 보장)</li>
+              <li>평생 소장판 ₩12,900 / 올인원 컬렉션 ₩17,900</li>
+              <li>무지개 별빛 정원 DLC &amp; 계절 룸 3종 DLC</li>
+              <li>Pro Vision AI 멀티뷰 정밀 소환권 (3회 재스캔 보장)</li>
+              <li>홈 화면 3D 펫 + 전용 키보드 + 잠금 배경화면</li>
             </ul>
           </div>
+          <a class="btn green" href="#android-beta">📱 Android 베타 설치하기 →</a>
         </div>
       </section>
 
@@ -336,11 +467,12 @@
       </section>
 
       <footer>
-        <div>© 2026 SummonPet Studio. All rights reserved.</div>
+        <div>© 2026 SummonPet Studio. All rights reserved. · 문의: tripnavikr@gmail.com</div>
         <div>
-          <a href="./privacy.html">개인정보처리방침 (Privacy)</a>
-          <a href="./terms.html">이용약관 (Terms)</a>
-          <a href="./support.html">고객 지원 (Support)</a>
+          <a href="./play/">웹 체험</a>
+          <a href="./privacy.html">개인정보처리방침</a>
+          <a href="./terms.html">이용약관</a>
+          <a href="./support.html">고객 지원</a>
         </div>
       </footer>
     </div>

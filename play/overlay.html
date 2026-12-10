@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light only" />
+    <title>SummonPet Desktop Overlay</title>
+    <style>
+      :root {
+        color-scheme: light only;
+      }
+      html, body, #overlay-root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent !important;
+        user-select: none;
+        -webkit-user-select: none;
+        font-family: 'Malgun Gothic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      canvas {
+        background: transparent !important;
+        opacity: 1 !important;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/overlay-BNnP1bza.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/cursors-Cjtdivle.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-vendor-DJiRVR1m.js">
+    <link rel="modulepreload" crossorigin href="./assets/core-cat-DMCj6DXC.js">
+  </head>
+  <body>
+    <div id="overlay-root"></div>
+  </body>
+</html>

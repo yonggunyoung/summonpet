@@ -298,6 +298,16 @@
       }
       footer a { color: var(--ink); text-decoration: none; font-weight: 600; margin-right: 14px; }
     </style>
+    <!-- Google tag (gtag.js · SummonPet Google Ads AW-18628781603) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18628781603"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18628781603');
+    </script>
+    <!-- End Google tag -->
+
     <!-- Meta Pixel Code (SummonPet Website · ID 1099172566477062) -->
     <script>
       !function(f,b,e,v,n,t,s)
@@ -501,22 +511,45 @@
       (function () {
         document.addEventListener('click', function (ev) {
           var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-          if (!a || typeof window.fbq !== 'function') return;
+          if (!a) return;
           var href = a.getAttribute('href') || '';
           if (href.indexOf('apps.microsoft.com/detail/9PBKJDJXRLZP') !== -1) {
-            window.fbq('track', 'InitiateCheckout', {
-              content_name: 'SummonPet Windows PC Edition',
-              currency: 'KRW',
-              value: 12400
-            });
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'InitiateCheckout', {
+                content_name: 'SummonPet Windows PC Edition',
+                currency: 'KRW',
+                value: 12400
+              });
+            }
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'begin_checkout', {
+                currency: 'KRW',
+                value: 12400,
+                items: [{ item_name: 'SummonPet Windows PC Edition' }]
+              });
+            }
           } else if (href === './play/' || href.indexOf('/play/') !== -1) {
-            window.fbq('track', 'ViewContent', {
-              content_name: 'SummonPet 3s Web 3D Demo'
-            });
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'ViewContent', {
+                content_name: 'SummonPet 3s Web 3D Demo'
+              });
+            }
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'view_item', {
+                item_name: 'SummonPet 3s Web 3D Demo'
+              });
+            }
           } else if (href.indexOf('summonpet-android-testers') !== -1 || href.indexOf('apps/testing/com.mochinyang.app') !== -1) {
-            window.fbq('track', 'Lead', {
-              content_name: 'SummonPet Android Closed Beta Tester'
-            });
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'Lead', {
+                content_name: 'SummonPet Android Closed Beta Tester'
+              });
+            }
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'generate_lead', {
+                item_name: 'SummonPet Android Closed Beta Tester'
+              });
+            }
           }
         });
       })();

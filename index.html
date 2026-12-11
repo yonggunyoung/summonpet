@@ -298,6 +298,23 @@
       }
       footer a { color: var(--ink); text-decoration: none; font-weight: 600; margin-right: 14px; }
     </style>
+    <!-- Meta Pixel Code (SummonPet Website · ID 1099172566477062) -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1099172566477062');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1099172566477062&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
   </head>
   <body>
     <div class="top-bar">
@@ -476,5 +493,29 @@
         </div>
       </footer>
     </div>
+    <script>
+      (function () {
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!a || typeof window.fbq !== 'function') return;
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('apps.microsoft.com/detail/9PBKJDJXRLZP') !== -1) {
+            window.fbq('track', 'InitiateCheckout', {
+              content_name: 'SummonPet Windows PC Edition',
+              currency: 'KRW',
+              value: 12400
+            });
+          } else if (href === './play/' || href.indexOf('/play/') !== -1) {
+            window.fbq('track', 'ViewContent', {
+              content_name: 'SummonPet 3s Web 3D Demo'
+            });
+          } else if (href.indexOf('summonpet-android-testers') !== -1 || href.indexOf('apps/testing/com.mochinyang.app') !== -1) {
+            window.fbq('track', 'Lead', {
+              content_name: 'SummonPet Android Closed Beta Tester'
+            });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -32,7 +32,7 @@
         "alternateName": ["서몬펫", "サモンペット", "SummonPet 16-bit 3D Pixel Pet Companion"],
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Windows 10, Windows 11, Android, Chrome, Edge, Web",
-        "softwareVersion": "2.4.10",
+        "softwareVersion": "2.5.0",
         "url": "https://yonggunyoung.github.io/summonpet/",
         "downloadUrl": "https://apps.microsoft.com/detail/9PBKJDJXRLZP",
         "image": "https://yonggunyoung.github.io/summonpet/og-cover.png",
@@ -91,6 +91,41 @@
         color: var(--ink);
         font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Malgun Gothic", "Segoe UI", sans-serif;
         line-height: 1.65;
+      }
+      .compare-box {
+        margin-top: 24px;
+        background: #fffdf9;
+        border: 1.5px solid rgba(38, 33, 30, 0.14);
+        border-radius: 20px;
+        padding: 20px 22px;
+      }
+      .compare-title {
+        margin: 0 0 12px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      .compare-table th, .compare-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(38, 33, 30, 0.08);
+        text-align: left;
+      }
+      .compare-table th {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .compare-table tr:last-child td { border-bottom: none; }
+      .compare-win { color: #166534; font-weight: 800; }
+      .compare-dim { color: #71717a; }
+      @media (max-width: 640px) {
+        .compare-table { font-size: 12px; }
+        .compare-table th, .compare-table td { padding: 8px 6px; }
       }
       .top-bar {
         background: #18181b;
@@ -480,6 +515,36 @@
         </div>
       </section>
 
+      <section id="compare" class="compare-box">
+        <h2 class="compare-title" data-i18n="cmpTitle">⚡ 무료 봉고캣과 무엇이 다른가요? (단 한 번 평생 소장의 이유)</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmpCol0">비교 항목</th>
+              <th data-i18n="cmpCol1">일반 무료 봉고캣</th>
+              <th data-i18n="cmpCol2">🐾 서몬펫 (SummonPet v2.5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmpR1Label">내 반려동물 소환</td>
+              <td class="compare-dim" data-i18n="cmpR1Free">고정 2D 흰 고양이 1종</td>
+              <td class="compare-win" data-i18n="cmpR1Pro">✓ 사진 1장으로 우리 아이 3D 도트 소환 + 5종 74품종</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpR2Label">화면 물리 &amp; 움직임</td>
+              <td class="compare-dim" data-i18n="cmpR2Free">구석 고정 2D 프레임</td>
+              <td class="compare-win" data-i18n="cmpR2Pro">✓ 60fps 3D 작업표시줄·창틀 파쿠르 + 츄르 유인 + 클릭 통과</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpR3Label">추억·힐링·과금 방식</td>
+              <td class="compare-dim" data-i18n="cmpR3Free">단순 클릭 카운터 / 일부 월구독</td>
+              <td class="compare-win" data-i18n="cmpR3Pro">✓ 무지개 다리 별빛 편지함 + 5ch ASMR · ₩12,400 평생 단 1회</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
       <section id="pricing" class="pricing-grid">
         <div class="price-card">
           <div>
@@ -574,10 +639,23 @@
             ctaBeta: '🧪 Android 비공개 테스터 참여 (무료)',
             ctaChrome: '🌐 Chrome 확장 무료 설치',
             ctaEdge: '🧩 Edge 확장 무료 설치',
-            subLinks: '✅ <strong>Windows PC Microsoft Store 정식 판매 중 (₩12,400)</strong> · ✅ <strong>Chrome · Edge 확장 공식 출시</strong> · 🧪 <strong>Android v2.4.10 비공개 베타 무료 참여</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows 포터블 체험판 (.exe)</a>',
+            subLinks: '✅ <strong>Windows PC Microsoft Store 정식 판매 중 (₩12,400 · 한/일/영 완벽 지원)</strong> · ✅ <strong>Chrome · Edge 확장 공식 출시</strong> · 🧪 <strong>Android v2.5.0 비공개 베타 무료 참여</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows 포터블 체험판 (.exe)</a>',
             videoCap: '🎬 실제 앱 60fps 3D-to-Pixel 구동 영상 (아기방 홈캠 · 타자 다다다 · 위젯 선반 · 74품종)',
             videoDl: '📱 세로 숏폼 영상 받기',
-            betaTitle: '🧪 Android 비공개 베타 테스터 무료 참여 (v2.4.10)',
+            betaTitle: '🧪 Android 비공개 베타 테스터 무료 참여 (v2.5.0)',
+            cmpTitle: '⚡ 무료 봉고캣과 무엇이 다른가요? (평생 소장 ₩12,400의 이유)',
+            cmpCol0: '비교 항목',
+            cmpCol1: '일반 무료 봉고캣',
+            cmpCol2: '🐾 서몬펫 (SummonPet v2.5)',
+            cmpR1Label: '내 반려동물 소환',
+            cmpR1Free: '고정 2D 흰 고양이 1종',
+            cmpR1Pro: '✓ 사진 1장으로 우리 아이 3D 도트 소환 + 5종 74품종',
+            cmpR2Label: '화면 물리 & 움직임',
+            cmpR2Free: '구석 고정 2D 이미지',
+            cmpR2Pro: '✓ 60fps 3D 작업표시줄·창틀 파쿠르 + 츄르 유인 + 클릭 통과',
+            cmpR3Label: '추억·힐링·과금 방식',
+            cmpR3Free: '단순 카운터 / 일부 월정액 구독',
+            cmpR3Pro: '✓ 무지개 다리 별빛 편지함 + 5ch ASMR · ₩12,400 평생 단 1회',
             betaDesc: '<strong>※ Android 버전은 정식 출시 전 비공개 테스트 단계라 일반 검색·설치가 불가합니다.</strong><br />아래 <strong>① Google 테스터 그룹 가입 → ② 테스터 참여 동의</strong> 2단계를 완료하시면 무료로 바로 설치해 체험하실 수 있습니다.',
             betaStep1: '① 테스터 그룹 가입 (필수)',
             betaStep2: '② Play 베타 설치 →',
@@ -637,10 +715,23 @@
             ctaBeta: '🧪 Join Android Closed Beta (Free)',
             ctaChrome: '🌐 Free Chrome Extension',
             ctaEdge: '🧩 Free Edge Add-on',
-            subLinks: '✅ <strong>Windows PC LIVE on Microsoft Store ($9.99 once)</strong> · ✅ <strong>Chrome &amp; Edge Extensions Free</strong> · 🧪 <strong>Android v2.4.10 Closed Beta</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows Portable Trial (.exe)</a>',
+            subLinks: '✅ <strong>Windows PC LIVE on Microsoft Store ($9.99 once · EN/JA/KO Native)</strong> · ✅ <strong>Chrome &amp; Edge Extensions Free</strong> · 🧪 <strong>Android v2.5.0 Closed Beta</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows Portable Trial (.exe)</a>',
             videoCap: '🎬 Real 60fps 3D-to-Pixel capture (Late-night comfort · Typing paw slaps · Widget shelf · 74 breeds)',
             videoDl: '📱 Download 9:16 Vertical Reel',
-            betaTitle: '🧪 Join Android Closed Beta for Free (v2.4.10)',
+            betaTitle: '🧪 Join Android Closed Beta for Free (v2.5.0)',
+            cmpTitle: '⚡ Why SummonPet vs Free Bongo Cat? (Worth Every Penny of $9.99 Once)',
+            cmpCol0: 'Feature',
+            cmpCol1: 'Free Bongo Cat',
+            cmpCol2: '🐾 SummonPet (v2.5)',
+            cmpR1Label: 'Your Real Pet',
+            cmpR1Free: '1 static 2D white cat',
+            cmpR1Pro: '✓ 1-Photo to 3D Pixel Summon + 5 Species & 74 Breeds',
+            cmpR2Label: 'Desktop Physics',
+            cmpR2Free: 'Fixed corner 2D sprite',
+            cmpR2Pro: '✓ 60fps Taskbar/Window Parkour + Cursor Treats + Click-Through',
+            cmpR3Label: 'Healing & Pricing',
+            cmpR3Free: 'Tap counter only / subscriptions',
+            cmpR3Pro: '✓ Rainbow Bridge Letters + 5ch ASMR · $9.99 One-Time Forever',
             betaDesc: '<strong>Note:</strong> Android is in Google Play Closed Testing before public release.<br />Complete <strong>Step 1 (Join Google Group) → Step 2 (Opt-in on Google Play)</strong> below to install free right away!',
             betaStep1: '1. Join Tester Group (1-Click)',
             betaStep2: '2. Install Play Beta →',
@@ -700,10 +791,23 @@
             ctaBeta: '🧪 Androidクローズドベータ参加（無料）',
             ctaChrome: '🌐 Chrome拡張を無料追加',
             ctaEdge: '🧩 Edge拡張を無料追加',
-            subLinks: '✅ <strong>Windows PC版 Microsoft Store配信中（¥1,150 買い切り）</strong> · ✅ <strong>Chrome・Edge拡張 無料配信</strong> · 🧪 <strong>Android v2.4.10 ベータ版</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windowsポータブル体験版 (.exe)</a>',
+            subLinks: '✅ <strong>Windows PC版 Microsoft Store配信中（¥1,150 買い切り・日本語完全対応）</strong> · ✅ <strong>Chrome・Edge拡張 無料配信</strong> · 🧪 <strong>Android v2.5.0 ベータ版</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windowsポータブル体験版 (.exe)</a>',
             videoCap: '🎬 実機60fps 3Dドット駆動映像（深夜の癒やし・タイピング連動・ウィジェット棚・74品種）',
             videoDl: '📱 縦型ショート動画を保存',
-            betaTitle: '🧪 Android クローズドベータ版 無料参加（v2.4.10）',
+            betaTitle: '🧪 Android クローズドベータ版 無料参加（v2.5.0）',
+            cmpTitle: '⚡ 無料ボンゴキャットと何が違う？（買い切り¥1,150で選ばれる理由）',
+            cmpCol0: '比較ポイント',
+            cmpCol1: '一般的な無料ボンゴキャット',
+            cmpCol2: '🐾 サモンペット (SummonPet v2.5)',
+            cmpR1Label: 'うちの子召喚',
+            cmpR1Free: '固定2D白猫1種類のみ',
+            cmpR1Pro: '✓ 愛猫・愛犬の写真1枚で3Dドット化 ＋ 5種74品種',
+            cmpR2Label: '画面上の動き',
+            cmpR2Free: '画面隅に固定された2D画像',
+            cmpR2Pro: '✓ 60fpsタスクバー・窓枠散歩 ＋ ちゅ〜る誘導 ＋ クリック透過',
+            cmpR3Label: '癒やし・料金',
+            cmpR3Free: '単純カウントのみ / 一部月額課金',
+            cmpR3Pro: '✓ 虹の橋の手紙箱 ＋ 5ch ASMR · ¥1,150 買い切り永久所有',
             betaDesc: '<strong>※ Android版は正式公開前のクローズドテスト中のため、通常検索からはインストールできません。</strong><br />下の <strong>① Googleグループ参加 → ② Playベータ登録</strong> の2ステップで今すぐ無料体験できます。',
             betaStep1: '① テスターグループに参加（1秒）',
             betaStep2: '② Playベータをインストール →',

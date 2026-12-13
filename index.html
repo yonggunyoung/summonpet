@@ -245,6 +245,88 @@
         max-width: 760px;
       }
       .sub-links a { color: #9c6713; font-weight: 700; text-decoration: underline; }
+      .mobile-rescue-card {
+        display: none;
+        margin: 0 auto 20px;
+        max-width: 560px;
+        text-align: left;
+        background: linear-gradient(135deg, #fffdf9, #eef6ff);
+        border: 2px solid rgba(37, 99, 235, 0.32);
+        border-radius: 20px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+      }
+      body.is-mobile .mobile-rescue-card { display: block; }
+      body.is-mobile .desktop-hero-ctas { display: none; }
+      .mobile-rescue-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #1e3a8a;
+        margin: 0 0 6px;
+      }
+      .mobile-rescue-desc {
+        font-size: 13px;
+        color: #334155;
+        margin: 0 0 12px;
+        line-height: 1.5;
+      }
+      .mobile-rescue-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .mobile-rescue-actions .btn { width: 100%; padding: 12px 16px; font-size: 14px; }
+      .copy-toast {
+        display: none;
+        margin-top: 8px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: #166534;
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .copy-toast.show { display: block; }
+      .ext-strip {
+        margin-top: 18px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: #fffdf9;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .ext-strip-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+      .ext-strip .btn { padding: 8px 13px; font-size: 12.5px; border-radius: 10px; }
+      .sticky-buy-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        background: rgba(24, 24, 27, 0.96);
+        backdrop-filter: blur(8px);
+        color: #f8fafc;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        transform: translateY(110%);
+        transition: transform 0.22s ease;
+      }
+      .sticky-buy-bar.visible { transform: translateY(0); }
+      .sticky-buy-bar .sticky-text { font-size: 13px; font-weight: 700; }
+      .sticky-buy-bar .btn { padding: 8px 15px; font-size: 13px; border-radius: 10px; }
+      body { padding-bottom: 72px; }
       .video-stage {
         margin: 0 auto;
         max-width: 920px;
@@ -408,10 +490,10 @@
         <div class="brand">🐾 <span data-i18n="brandMain">서몬펫</span> <span style="font-weight: 500; color: var(--muted); font-size: 14px;">SummonPet</span></div>
         <div class="header-right">
           <nav>
-            <a href="./play/" data-i18n="navDemo">3초 무료 체험</a>
+            <a class="play-demo-link" href="./play/" data-i18n="navDemo">3초 무료 체험</a>
+            <a href="#compare" data-i18n="navCompare">무료 vs 서몬펫</a>
             <a href="#android-beta" data-i18n="navBeta">Android 베타</a>
             <a href="#pricing" data-i18n="navPricing">가격 (무구독)</a>
-            <a href="#creator" data-i18n="navObs">OBS 방송</a>
             <a href="./support.html" data-i18n="navSupport">지원 / FAQ</a>
           </nav>
           <div class="lang-switch" role="group" aria-label="Language">
@@ -425,33 +507,43 @@
       <section class="hero">
         <span class="badge">5 SPECIES · 74 BREEDS · 60FPS 3D PIXEL COMPANION</span><br />
         <span class="trust-pill" data-i18n="trustPill">✓ 월정액 구독 없음 · 자동 결제 없음 · 한 번 입양하면 평생 소장</span>
-        <h1 data-i18n-html="heroTitle">아기방 홈캠 옆에서 같이 자고,<br />타자 칠 때 다다다! 화면 위 3D 펫</h1>
+        <h1 data-i18n-html="heroTitle">무료 봉고캣엔 없는 기능,<br />우리 아이 사진 1장으로 PC 화면 위 3D 펫</h1>
         <p class="lead" data-i18n-html="heroLead">
-          강아지·고양이·앵무새·토끼·햄스터 <strong>5종 74품종</strong>을 사진 한 장으로 소환하세요.
-          PC 바탕화면·창틀·OBS 방송부터 갤럭시 홈 화면 위젯 위·키보드 위까지 60fps로 함께 살아 숨 쉽니다.
+          강아지·고양이·앵무새·토끼·햄스터 <strong>5종 74품종</strong>을 사진 한 장으로 16비트 3D 픽셀화하세요.
+          타자 칠 때 60fps 앞발 다다다·클릭 통과·OBS 투명 방송까지 <strong>단 한 번 결제</strong>로 평생 소장합니다.
         </p>
 
-        <div class="cta-grid">
+        <!-- Mobile-only conversion rescue card (prevents mobile SNS clicks from bouncing!) -->
+        <div class="mobile-rescue-card" id="mobileRescueCard">
+          <div class="mobile-rescue-title" data-i18n="mobTitle">📱 스마트폰으로 접속하셨네요!</div>
+          <p class="mobile-rescue-desc" data-i18n-html="mobDesc">
+            정식 유료판은 <strong>Windows PC(Microsoft Store)</strong> 전용입니다. PC에서 바로 설치할 수 있게 링크를 보내두거나, Android 베타를 무료 체험해 보세요!
+          </p>
+          <div class="mobile-rescue-actions">
+            <a class="btn green android-only-btn" id="mobAndroidBtn" data-i18n="mobAndroidCta" href="#android-beta">
+              🧪 Android 무료 베타 바로 참여하기 (30초)
+            </a>
+            <button type="button" class="btn msstore send-pc-btn" data-i18n="mobSendPc">
+              💻 내 PC로 Microsoft Store 링크 보내기 (공유/복사)
+            </button>
+            <a class="btn gold play-demo-link" data-i18n="mobDemoCta" href="./play/">
+              🎮 폰 브라우저에서 3초 미리보기
+            </a>
+          </div>
+          <div class="copy-toast" id="copyToast" data-i18n="copyToast">✓ 링크가 복사되었습니다! 카톡/메모에 붙여넣어 PC에서 열어보세요.</div>
+        </div>
+
+        <div class="cta-grid desktop-hero-ctas">
           <a class="btn msstore ms-store-link" data-i18n="ctaMs" href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer">
-            🪟 Windows PC 정식판 구매 (₩12,400 · MS Store)
+            🪟 Windows PC 평생 소장판 구매 (₩12,400 · 구독 없음)
           </a>
-          <a class="btn gold" data-i18n="ctaDemo" href="./play/">
-            🎮 설치 없이 3초 웹 무료 체험하기
-          </a>
-          <a class="btn green" data-i18n="ctaBeta" href="#android-beta">
-            🧪 Android 비공개 테스터 참여 (무료)
-          </a>
-          <a class="btn" data-i18n="ctaChrome" href="https://chromewebstore.google.com/detail/mdhfdokgolojifcjfmkmblfhicajmldk" target="_blank" rel="noopener noreferrer">
-            🌐 Chrome 확장 무료 설치
-          </a>
-          <a class="btn" data-i18n="ctaEdge" href="https://microsoftedge.microsoft.com/addons/detail/ogephgablpljanmbkflhjplngbgjjgno" target="_blank" rel="noopener noreferrer">
-            🧩 Edge 확장 무료 설치
+          <a class="btn gold play-demo-link" data-i18n="ctaDemo" href="./play/">
+            🎮 설치 없이 3초 웹 무료 체험 (사진→3D 테스트)
           </a>
         </div>
 
         <div class="sub-links" data-i18n-html="subLinks">
-          ✅ <strong>Windows PC Microsoft Store 정식 판매 중 (₩12,400)</strong> · ✅ <strong>Chrome · Edge 확장 공식 출시</strong> · 🧪 <strong>Android v2.4.10 비공개 베타 무료 참여</strong> ·
-          <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows 포터블 체험판 (.exe)</a>
+          ✅ <strong>Microsoft Store 공식 인증 앱 (₩12,400 단 1회 · 한/일/영 완벽 지원)</strong> · ✅ <strong>회원가입·키로그·구독 0%</strong> · <a href="#android-beta">Android 무료 베타</a> · <a href="#extensions">Chrome·Edge 무료 확장</a>
         </div>
 
         <div class="video-stage">
@@ -459,10 +551,40 @@
             <source src="./summonpet-viral-trailer-16x9.mp4" type="video/mp4" />
           </video>
           <div class="video-bar">
-            <span data-i18n="videoCap">🎬 실제 앱 60fps 3D-to-Pixel 구동 영상 (아기방 홈캠 · 타자 다다다 · 위젯 선반 · 74품종)</span>
-            <a href="./summonpet-viral-shorts-9x16.mp4" download data-i18n="videoDl" style="color: #fde047; font-weight: 700; text-decoration: none;">📱 세로 숏폼 영상 받기</a>
+            <span data-i18n="videoCap">🎬 실제 앱 60fps 3D-to-Pixel 구동 영상 (사진→3D 소환 · 타자 다다다 · 아기방 홈캠 · 74품종)</span>
+            <a class="ms-store-link" href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer" data-i18n="videoBuyCta" style="color: #fde047; font-weight: 800; text-decoration: underline;">🪟 MS Store 바로가기 →</a>
           </div>
         </div>
+      </section>
+
+      <section id="compare" class="compare-box">
+        <h2 class="compare-title" data-i18n="cmpTitle">⚡ 무료 봉고캣과 무엇이 다른가요? (평생 소장 ₩12,400의 이유)</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmpCol0">비교 항목</th>
+              <th data-i18n="cmpCol1">일반 무료 봉고캣</th>
+              <th data-i18n="cmpCol2">🐾 서몬펫 (SummonPet v2.5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmpR1Label">내 반려동물 소환</td>
+              <td class="compare-dim" data-i18n="cmpR1Free">고정 2D 흰 고양이 1종</td>
+              <td class="compare-win" data-i18n="cmpR1Pro">✓ 사진 1장으로 우리 아이 3D 도트 소환 + 5종 74품종</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpR2Label">화면 물리 &amp; 움직임</td>
+              <td class="compare-dim" data-i18n="cmpR2Free">구석 고정 2D 프레임</td>
+              <td class="compare-win" data-i18n="cmpR2Pro">✓ 60fps 3D 작업표시줄·창틀 파쿠르 + 츄르 유인 + 클릭 통과</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmpR3Label">추억·힐링·과금 방식</td>
+              <td class="compare-dim" data-i18n="cmpR3Free">단순 클릭 카운터 / 일부 월구독</td>
+              <td class="compare-win" data-i18n="cmpR3Pro">✓ 무지개 다리 별빛 편지함 + 5ch ASMR · ₩12,400 평생 단 1회</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <section id="android-beta" class="android-banner">
@@ -515,34 +637,12 @@
         </div>
       </section>
 
-      <section id="compare" class="compare-box">
-        <h2 class="compare-title" data-i18n="cmpTitle">⚡ 무료 봉고캣과 무엇이 다른가요? (단 한 번 평생 소장의 이유)</h2>
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th data-i18n="cmpCol0">비교 항목</th>
-              <th data-i18n="cmpCol1">일반 무료 봉고캣</th>
-              <th data-i18n="cmpCol2">🐾 서몬펫 (SummonPet v2.5)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-i18n="cmpR1Label">내 반려동물 소환</td>
-              <td class="compare-dim" data-i18n="cmpR1Free">고정 2D 흰 고양이 1종</td>
-              <td class="compare-win" data-i18n="cmpR1Pro">✓ 사진 1장으로 우리 아이 3D 도트 소환 + 5종 74품종</td>
-            </tr>
-            <tr>
-              <td data-i18n="cmpR2Label">화면 물리 &amp; 움직임</td>
-              <td class="compare-dim" data-i18n="cmpR2Free">구석 고정 2D 프레임</td>
-              <td class="compare-win" data-i18n="cmpR2Pro">✓ 60fps 3D 작업표시줄·창틀 파쿠르 + 츄르 유인 + 클릭 통과</td>
-            </tr>
-            <tr>
-              <td data-i18n="cmpR3Label">추억·힐링·과금 방식</td>
-              <td class="compare-dim" data-i18n="cmpR3Free">단순 클릭 카운터 / 일부 월구독</td>
-              <td class="compare-win" data-i18n="cmpR3Pro">✓ 무지개 다리 별빛 편지함 + 5ch ASMR · ₩12,400 평생 단 1회</td>
-            </tr>
-          </tbody>
-        </table>
+      <section id="extensions" class="ext-strip">
+        <span data-i18n="extLabel">🌐 브라우저 안에서 가볍게 쓰고 싶다면 무료 확장 프로그램도 제공합니다:</span>
+        <div class="ext-strip-btns">
+          <a class="btn" data-i18n="ctaChrome" href="https://chromewebstore.google.com/detail/mdhfdokgolojifcjfmkmblfhicajmldk" target="_blank" rel="noopener noreferrer">🌐 Chrome 확장 무료 설치</a>
+          <a class="btn" data-i18n="ctaEdge" href="https://microsoftedge.microsoft.com/addons/detail/ogephgablpljanmbkflhjplngbgjjgno" target="_blank" rel="noopener noreferrer">🧩 Edge 확장 무료 설치</a>
+        </div>
       </section>
 
       <section id="pricing" class="pricing-grid">
@@ -558,7 +658,7 @@
               <li>Android 60fps 3D 화면 펫 무료 베타</li>
             </ul>
           </div>
-          <a class="btn" data-i18n="p1Btn" href="./play/">지금 3초 만에 무료 체험 →</a>
+          <a class="btn play-demo-link" data-i18n="p1Btn" href="./play/">지금 3초 만에 무료 체험 →</a>
         </div>
 
         <div class="price-card featured">
@@ -606,13 +706,19 @@
       <footer>
         <div>© 2026 SummonPet Studio. All rights reserved. · Contact: tripnavikr@gmail.com</div>
         <div>
-          <a href="./play/" data-i18n="fDemo">웹 체험</a>
+          <a class="play-demo-link" href="./play/" data-i18n="fDemo">웹 체험</a>
           <a href="https://apps.apple.com/kr/app/%EB%83%89%EB%B9%84%EC%84%9C/id6758591859" target="_blank" rel="noopener noreferrer">NaengBisuh (iOS)</a>
           <a href="./privacy.html" data-i18n="fPrivacy">개인정보처리방침</a>
           <a href="./terms.html" data-i18n="fTerms">이용약관</a>
           <a href="./support.html" data-i18n="fSupport">고객 지원</a>
         </div>
       </footer>
+    </div>
+
+    <div class="sticky-buy-bar" id="stickyBuyBar">
+      <span class="sticky-text" data-i18n="stickyText">🐾 74품종 + 사진 1장 3D 소환 · 구독 없이 평생 소장</span>
+      <a class="btn msstore ms-store-link" id="stickyDesktopCta" data-i18n="stickyBuyBtn" href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer">🪟 MS Store (₩12,400) →</a>
+      <button type="button" class="btn gold send-pc-btn" id="stickyMobileCta" style="display: none;" data-i18n="stickyMobileBtn">💻 내 PC로 링크 보내기</button>
     </div>
 
     <script>
@@ -627,21 +733,32 @@
             topBarCta: '지금 바로 구매 →',
             brandMain: '서몬펫',
             navDemo: '3초 무료 체험',
+            navCompare: '무료 vs 서몬펫',
             navBeta: 'Android 베타',
             navPricing: '가격 (무구독)',
             navObs: 'OBS 방송',
             navSupport: '지원 / FAQ',
             trustPill: '✓ 월정액 구독 없음 · 자동 결제 없음 · 한 번 입양하면 평생 소장',
-            heroTitle: '아기방 홈캠 옆에서 같이 자고,<br />타자 칠 때 다다다! 화면 위 3D 펫',
-            heroLead: '강아지·고양이·앵무새·토끼·햄스터 <strong>5종 74품종</strong>을 사진 한 장으로 소환하세요. PC 바탕화면·창틀·OBS 방송부터 갤럭시 홈 화면 위젯 위·키보드 위까지 60fps로 함께 살아 숨 쉽니다.',
-            ctaMs: '🪟 Windows PC 정식판 구매 (₩12,400 · MS Store)',
-            ctaDemo: '🎮 설치 없이 3초 웹 무료 체험하기',
+            heroTitle: '무료 봉고캣엔 없는 기능,<br />우리 아이 사진 1장으로 PC 화면 위 3D 펫',
+            heroLead: '강아지·고양이·앵무새·토끼·햄스터 <strong>5종 74품종</strong>을 사진 한 장으로 16비트 3D 픽셀화하세요. 타자 칠 때 60fps 앞발 다다다·클릭 통과·OBS 투명 방송까지 <strong>단 한 번 결제</strong>로 평생 소장합니다.',
+            mobTitle: '📱 스마트폰으로 접속하셨네요!',
+            mobDesc: '정식 유료판은 <strong>Windows PC(Microsoft Store)</strong> 전용입니다. PC에서 바로 설치할 수 있게 링크를 보내두거나, Android 무료 베타에 참여해 보세요!',
+            mobAndroidCta: '🧪 Android 무료 베타 바로 참여하기 (30초)',
+            mobSendPc: '💻 내 PC로 Microsoft Store 링크 보내기 (공유/복사)',
+            mobDemoCta: '🎮 폰 브라우저에서 3초 미리보기',
+            copyToast: '✓ 링크가 복사되었습니다! 카톡/메모에 붙여넣어 PC에서 열어보세요.',
+            ctaMs: '🪟 Windows PC 평생 소장판 구매 (₩12,400 · 구독 없음)',
+            ctaDemo: '🎮 설치 없이 3초 웹 무료 체험 (사진→3D 테스트)',
             ctaBeta: '🧪 Android 비공개 테스터 참여 (무료)',
             ctaChrome: '🌐 Chrome 확장 무료 설치',
             ctaEdge: '🧩 Edge 확장 무료 설치',
-            subLinks: '✅ <strong>Windows PC Microsoft Store 정식 판매 중 (₩12,400 · 한/일/영 완벽 지원)</strong> · ✅ <strong>Chrome · Edge 확장 공식 출시</strong> · 🧪 <strong>Android v2.5.0 비공개 베타 무료 참여</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows 포터블 체험판 (.exe)</a>',
-            videoCap: '🎬 실제 앱 60fps 3D-to-Pixel 구동 영상 (아기방 홈캠 · 타자 다다다 · 위젯 선반 · 74품종)',
-            videoDl: '📱 세로 숏폼 영상 받기',
+            extLabel: '🌐 브라우저 안에서 가볍게 쓰고 싶다면 무료 확장 프로그램도 제공합니다:',
+            subLinks: '✅ <strong>Microsoft Store 공식 인증 앱 (₩12,400 단 1회 · 한/일/영 완벽 지원)</strong> · ✅ <strong>회원가입·키로그·구독 0%</strong> · <a href="#android-beta">Android 무료 베타</a> · <a href="#extensions">Chrome·Edge 무료 확장</a>',
+            videoCap: '🎬 실제 앱 60fps 3D-to-Pixel 구동 영상 (사진→3D 소환 · 타자 다다다 · 아기방 홈캠 · 74품종)',
+            videoBuyCta: '🪟 MS Store 바로가기 →',
+            stickyText: '🐾 74품종 + 사진 1장 3D 소환 · 구독 없이 평생 소장',
+            stickyBuyBtn: '🪟 MS Store 구매 (₩12,400) →',
+            stickyMobileBtn: '💻 내 PC로 링크 보내기',
             betaTitle: '🧪 Android 비공개 베타 테스터 무료 참여 (v2.5.0)',
             cmpTitle: '⚡ 무료 봉고캣과 무엇이 다른가요? (평생 소장 ₩12,400의 이유)',
             cmpCol0: '비교 항목',
@@ -703,21 +820,32 @@
             topBarCta: 'Get it on MS Store →',
             brandMain: 'SummonPet',
             navDemo: '3s Free Demo',
+            navCompare: 'Free vs SummonPet',
             navBeta: 'Android Beta',
             navPricing: 'Pricing (No Sub)',
             navObs: 'OBS Streamers',
             navSupport: 'Support / FAQ',
             trustPill: '✓ Zero Subscriptions · Zero Auto-Renew · Pay Once, Own Forever',
-            heroTitle: 'A 60fps 3D Pixel Pet That Slaps Keys<br />With You on Your Taskbar &amp; Phone',
-            heroLead: 'Summon your own cat, dog, parrot, lop rabbit, or hamster from <strong>5 species &amp; 74 breeds</strong> using a single photo. Walks across your Windows taskbar, OBS streams, and Android home widgets at buttery 60fps.',
-            ctaMs: '🪟 Buy for Windows PC ($9.99 · Microsoft Store)',
-            ctaDemo: '🎮 Try Free in Browser (3s · No Sign-up)',
+            heroTitle: 'Beyond Free Bongo Cat:<br />Turn 1 Photo of Your Pet into a 60fps 3D PC Pet',
+            heroLead: 'Summon your own cat, dog, parrot, lop rabbit, or hamster from <strong>5 species &amp; 74 breeds</strong> using a single photo. Walks across your Windows taskbar &amp; OBS streams at 60fps — <strong>pay once, own forever.</strong>',
+            mobTitle: '📱 Viewing on Your Phone?',
+            mobDesc: 'The lifetime edition is for <strong>Windows PC (Microsoft Store)</strong>. Send the link to your PC in 1 tap — or try the free Android closed beta right now!',
+            mobAndroidCta: '🧪 Join Android Free Beta (2 Steps · 30s)',
+            mobSendPc: '💻 Send Microsoft Store Link to My PC (Share / Copy)',
+            mobDemoCta: '🎮 Preview 3D Pet in Mobile Browser (3s)',
+            copyToast: '✓ Link copied! Send it to yourself & open on your Windows PC.',
+            ctaMs: '🪟 Buy Windows PC Lifetime Edition ($9.99 · No Sub)',
+            ctaDemo: '🎮 Try Free in Browser (3s · Photo-to-3D Test)',
             ctaBeta: '🧪 Join Android Closed Beta (Free)',
             ctaChrome: '🌐 Free Chrome Extension',
             ctaEdge: '🧩 Free Edge Add-on',
-            subLinks: '✅ <strong>Windows PC LIVE on Microsoft Store ($9.99 once · EN/JA/KO Native)</strong> · ✅ <strong>Chrome &amp; Edge Extensions Free</strong> · 🧪 <strong>Android v2.5.0 Closed Beta</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windows Portable Trial (.exe)</a>',
-            videoCap: '🎬 Real 60fps 3D-to-Pixel capture (Late-night comfort · Typing paw slaps · Widget shelf · 74 breeds)',
-            videoDl: '📱 Download 9:16 Vertical Reel',
+            extLabel: '🌐 Want a lightweight pet inside your browser? Try our free extensions:',
+            subLinks: '✅ <strong>Official Microsoft Store Certified App ($9.99 once · EN/JA/KO Native)</strong> · ✅ <strong>0% Subscriptions or Keyloggers</strong> · <a href="#android-beta">Android Free Beta</a> · <a href="#extensions">Chrome &amp; Edge Free</a>',
+            videoCap: '🎬 Real 60fps 3D-to-Pixel capture (Photo-to-3D · Typing paw slaps · Late-night comfort · 74 breeds)',
+            videoBuyCta: '🪟 Open in MS Store →',
+            stickyText: '🐾 74 Breeds + 1-Photo 3D Summon · Pay Once, Own Forever',
+            stickyBuyBtn: '🪟 Get on MS Store ($9.99) →',
+            stickyMobileBtn: '💻 Send Store Link to PC',
             betaTitle: '🧪 Join Android Closed Beta for Free (v2.5.0)',
             cmpTitle: '⚡ Why SummonPet vs Free Bongo Cat? (Worth Every Penny of $9.99 Once)',
             cmpCol0: 'Feature',
@@ -779,21 +907,32 @@
             topBarCta: 'MS Storeで見る →',
             brandMain: 'サモンペット',
             navDemo: '3秒無料体験',
+            navCompare: '無料猫との違い',
             navBeta: 'Androidベータ',
             navPricing: '価格 (買い切り)',
             navObs: 'OBS配信',
             navSupport: 'サポート',
             trustPill: '✓ 月額サブスクなし · 自動課金なし · 一度のお迎えでずっと一緒',
-            heroTitle: 'タイピングに合わせて前足でパタパタ！<br />画面の上で息づく60fps 3Dドットペット',
-            heroLead: '猫・犬・インコ・うさぎ・ハムスター<strong>5種・全74品種</strong>を写真1枚から召喚。Windowsのタスクバー・OBS配信画面から、Androidホーム画面のウィジェット上まで60fpsで生き生きと寄り添います。',
-            ctaMs: '🪟 Windows PC版を購入（¥1,150・MS Store）',
-            ctaDemo: '🎮 インストール不要・3秒で無料体験する',
+            heroTitle: '無料ボンゴ猫にはない機能、<br />愛猫・愛犬の写真1枚でPC画面の上に3D召喚',
+            heroLead: '猫・犬・インコ・うさぎ・ハムスター<strong>5種・全74品種</strong>を写真1枚から16bit 3Dドット化。タイピング連動60fps・クリック透過・OBS配信まで<strong>月額なしの買い切り</strong>でずっと一緒です。',
+            mobTitle: '📱 スマホからご覧いただきありがとうございます！',
+            mobDesc: '買い切り完全版は<strong>Windows PC（Microsoft Store）</strong>専用です。PCで開けるようにリンクを送っておくか、Android無料ベータをお試しください！',
+            mobAndroidCta: '🧪 Android無料ベータに今すぐ参加（30秒）',
+            mobSendPc: '💻 自分のPCへMS Storeリンクを送る（LINE・メモ・コピー）',
+            mobDemoCta: '🎮 スマホのまま3秒3Dプレビューを試す',
+            copyToast: '✓ リンクをコピーしました！LINEやメモに貼ってPCから開いてください。',
+            ctaMs: '🪟 Windows PC買い切り版を購入（¥1,150・サブスクなし）',
+            ctaDemo: '🎮 インストール不要・3秒ブラウザ体験（写真→3D）',
             ctaBeta: '🧪 Androidクローズドベータ参加（無料）',
             ctaChrome: '🌐 Chrome拡張を無料追加',
             ctaEdge: '🧩 Edge拡張を無料追加',
-            subLinks: '✅ <strong>Windows PC版 Microsoft Store配信中（¥1,150 買い切り・日本語完全対応）</strong> · ✅ <strong>Chrome・Edge拡張 無料配信</strong> · 🧪 <strong>Android v2.5.0 ベータ版</strong> · <a href="https://github.com/yonggunyoung/summonpet/releases/download/v2.4.2/SummonPet-2.4.2-Portable.exe">Windowsポータブル体験版 (.exe)</a>',
-            videoCap: '🎬 実機60fps 3Dドット駆動映像（深夜の癒やし・タイピング連動・ウィジェット棚・74品種）',
-            videoDl: '📱 縦型ショート動画を保存',
+            extLabel: '🌐 ブラウザ上で気軽に楽しみたい方には無料拡張機能もご用意しています：',
+            subLinks: '✅ <strong>Microsoft Store公式配信（¥1,150 買い切り・日本語完全対応）</strong> · ✅ <strong>登録不要・キーログ0%</strong> · <a href="#android-beta">Android無料ベータ</a> · <a href="#extensions">Chrome・Edge無料拡張</a>',
+            videoCap: '🎬 実機60fps 3Dドット駆動映像（写真→3D召喚・タイピング連動・深夜の癒やし・74品種）',
+            videoBuyCta: '🪟 MS Storeで見る →',
+            stickyText: '🐾 全74品種＋写真1枚で3D召喚・月額なし買い切り',
+            stickyBuyBtn: '🪟 MS Storeで購入（¥1,150）→',
+            stickyMobileBtn: '💻 PCへストアリンクを送る',
             betaTitle: '🧪 Android クローズドベータ版 無料参加（v2.5.0）',
             cmpTitle: '⚡ 無料ボンゴキャットと何が違う？（買い切り¥1,150で選ばれる理由）',
             cmpCol0: '比較ポイント',
@@ -867,11 +1006,74 @@
           document.querySelectorAll('.ms-store-link').forEach(function (el) {
             el.setAttribute('href', dict.msUrl);
           });
+          document.querySelectorAll('.play-demo-link').forEach(function (el) {
+            el.setAttribute('href', './play/?lang=' + lang);
+          });
           document.querySelectorAll('.lang-btn').forEach(function (btn) {
             btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
           });
           try { localStorage.setItem('summonpet_site_lang', lang); } catch (e) {}
         }
+
+        // Device-aware funnel: prevent mobile SNS clicks from bouncing on a Windows PC store page
+        var ua = navigator.userAgent || '';
+        var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+        var isAndroid = /Android/i.test(ua);
+        if (isMobile) {
+          document.body.classList.add('is-mobile');
+          var mobAndroidBtn = document.getElementById('mobAndroidBtn');
+          if (mobAndroidBtn && !isAndroid) mobAndroidBtn.style.display = 'none';
+          var stickyDesktop = document.getElementById('stickyDesktopCta');
+          var stickyMobile = document.getElementById('stickyMobileCta');
+          if (stickyDesktop) stickyDesktop.style.display = 'none';
+          if (stickyMobile) stickyMobile.style.display = 'inline-flex';
+        }
+
+        // Sticky bottom revenue bar once scrolled past hero
+        var stickyBar = document.getElementById('stickyBuyBar');
+        if (stickyBar) {
+          window.addEventListener('scroll', function () {
+            stickyBar.classList.toggle('visible', window.scrollY > 420);
+          }, { passive: true });
+        }
+
+        // 1-tap Share / Copy Microsoft Store link to PC
+        document.querySelectorAll('.send-pc-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var dict = I18N[activeLang] || I18N.en;
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'AddToWishlist', {
+                content_name: 'SummonPet Send-to-PC Store Link',
+                currency: dict.currency,
+                value: dict.value
+              });
+            }
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'add_to_wishlist', {
+                currency: dict.currency,
+                value: dict.value,
+                items: [{ item_name: 'SummonPet Send-to-PC Store Link' }]
+              });
+            }
+            var shareUrl = dict.msUrl;
+            var shareTitle = dict.brandMain + ' (Windows PC)';
+            if (navigator.share) {
+              navigator.share({ title: shareTitle, text: dict.topBarText, url: shareUrl }).catch(function () {});
+              return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(function () {
+                var toast = document.getElementById('copyToast');
+                if (toast) {
+                  toast.classList.add('show');
+                  window.setTimeout(function () { toast.classList.remove('show'); }, 3200);
+                }
+              }).catch(function () { window.open(shareUrl, '_blank', 'noopener,noreferrer'); });
+            } else {
+              window.open(shareUrl, '_blank', 'noopener,noreferrer');
+            }
+          });
+        });
 
         // Priority: ?lang=ja|en|ko -> saved pref -> browser navigator.language auto-detect!
         var params = new URLSearchParams(window.location.search);

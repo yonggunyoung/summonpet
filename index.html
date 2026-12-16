@@ -136,6 +136,31 @@
         font-weight: 700;
       }
       .top-bar a { color: #fde047; text-decoration: underline; margin-left: 6px; }
+      .ref-welcome-bar {
+        display: none;
+        background: linear-gradient(90deg, #15803d, #16a34a);
+        color: #ffffff;
+        text-align: center;
+        padding: 9px 14px;
+        font-size: 13.5px;
+        font-weight: 800;
+      }
+      .ref-welcome-bar.show { display: block; }
+      .ref-welcome-bar a { color: #fef08a; text-decoration: underline; margin-left: 8px; }
+      .referral-banner {
+        margin-top: 24px;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+        border: 2px solid rgba(217, 155, 56, 0.55);
+        border-radius: 20px;
+        padding: 22px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .referral-banner h2 { margin: 0 0 6px; font-size: 18px; color: #78350f; }
+      .referral-banner p { margin: 0; font-size: 13.5px; color: #92400e; max-width: 640px; }
       .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 68px; }
       header {
         display: flex;
@@ -543,6 +568,10 @@
     <script src="./funnel.js"></script>
   </head>
   <body>
+    <div class="ref-welcome-bar" id="refWelcomeBar">
+      <span id="refWelcomeText">🎁 친구 초대로 방문하셨습니다! 가입 없이 3초 무료 3D 체험을 시작해 보세요.</span>
+      <a class="play-demo-link" href="./play/" data-i18n="refWelcomeCta">3초 체험 바로가기 →</a>
+    </div>
     <div class="top-bar">
       <span data-i18n="topBarText">🎉 Windows PC 정식판 Microsoft Store 출시 완료 (₩12,400 · 구독 없음)</span>
       <a class="ms-store-link" data-i18n="topBarCta" href="https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer">지금 바로 구매 →</a>
@@ -557,6 +586,7 @@
             <a href="#compare" data-i18n="navCompare">무료 vs 서몬펫</a>
             <a href="#android-beta" data-i18n="navBeta">Android 베타</a>
             <a href="#pricing" data-i18n="navPricing">가격 (무구독)</a>
+            <a class="invite-nav-link" href="./invite.html" data-i18n="navInvite">🎁 친구 초대</a>
             <a href="./support.html" data-i18n="navSupport">지원 / FAQ</a>
           </nav>
           <div class="lang-switch" role="group" aria-label="Language">
@@ -769,6 +799,16 @@
         </div>
       </section>
 
+      <section id="referral" class="referral-banner">
+        <div>
+          <h2 data-i18n="refBannerTitle">🎁 친구 3명 초대하면 Windows PC 평생 소장판 무료! (추천인 · 크리에이터 30% 제휴)</h2>
+          <p data-i18n="refBannerDesc">
+            가입 없이 3초 만에 나만의 추천 링크(?ref=내닉네임)를 만들고 실시간 초대 현황을 확인하세요. 친구 3명 체험 또는 안드로이드 베타 3명 초대 시 정식판 무료 코드(₩12,400 상당)를, 유튜버·스트리머께는 OBS 무료 키 + 건당 30% 제휴 혜택을 드립니다.
+          </p>
+        </div>
+        <a class="btn primary invite-nav-link" data-i18n="refBannerBtn" href="./invite.html">🎁 내 추천 링크 3초 만들기 →</a>
+      </section>
+
       <section id="creator" class="creator-box">
         <div>
           <div style="font-size: 17px; font-weight: 800; margin-bottom: 6px;" data-i18n="obsTitle">🎥 스트리머 · 유튜버 OBS 투명 오버레이 1분 연동</div>
@@ -813,6 +853,7 @@
             navCompare: '무료 vs 서몬펫',
             navBeta: 'Android 베타',
             navPricing: '가격 (무구독)',
+            navInvite: '🎁 친구 초대',
             navObs: 'OBS 방송',
             navSupport: '지원 / FAQ',
             trustPill: '✓ 월정액 구독 없음 · 자동 결제 없음 · 한 번 입양하면 평생 소장',
@@ -887,6 +928,10 @@
             p3List: '<li>평생 소장판 / 올인원 컬렉션 단건 결제</li><li>무지개 별빛 정원 DLC &amp; 계절 룸 3종 DLC</li><li>Pro Vision AI 멀티뷰 정밀 소환권 (3회 재스캔 보장)</li><li>홈 화면 3D 펫 + 전용 키보드 + 잠금 배경화면</li>',
             p3Btn: '🧪 Android 비공개 테스터 무료 참여 →',
             obsTitle: '🎥 스트리머 · 유튜버 OBS 투명 오버레이 1분 연동',
+            refBannerTitle: '🎁 친구 3명 초대하면 Windows PC 평생 소장판 무료! (추천인 · 크리에이터 30% 제휴)',
+            refBannerDesc: '가입 없이 3초 만에 나만의 추천 링크(?ref=내닉네임)를 만들고 실시간 초대 현황을 확인하세요. 친구 3명 체험 또는 안드로이드 베타 3명 초대 시 정식판 무료 코드(₩12,400 상당)를, 유튜버·스트리머께는 OBS 무료 키 + 건당 30% 제휴 혜택을 드립니다.',
+            refBannerBtn: '🎁 내 추천 링크 3초 만들기 →',
+            refWelcomeCta: '3초 체험 바로가기 →',
             obsDesc: '크로마키 없이 OBS 브라우저 소스에 <code>http://127.0.0.1:47821/overlay.html?obs=1</code> 만 입력하면 방송 구석에 내 반려동물이 바로 나타납니다. 유튜브·치지직·트위치 수익화 방송 송출을 공식 환영합니다!',
             obsBtn: 'OBS 설정 & FAQ 보기 →',
             fDemo: '웹 체험',
@@ -906,6 +951,7 @@
             navCompare: 'Free vs SummonPet',
             navBeta: 'Android Beta',
             navPricing: 'Pricing (No Sub)',
+            navInvite: '🎁 Invite & Earn',
             navObs: 'OBS Streamers',
             navSupport: 'Support / FAQ',
             trustPill: '✓ Zero Subscriptions · Zero Auto-Renew · Pay Once, Own Forever',
@@ -980,6 +1026,10 @@
             p3List: '<li>Lifetime Edition &amp; All-in-One Collection (no subscription)</li><li>Rainbow Starlight Garden &amp; Seasonal Rooms DLCs</li><li>Optional Pro Vision AI Multi-View Summon Ticket</li><li>60fps Floating Pet + Typing Keyboard + Lock Wallpaper</li>',
             p3Btn: '🧪 Join Android Free Beta →',
             obsTitle: '🎥 1-Minute Transparent OBS Overlay for Streamers & VTubers',
+            refBannerTitle: '🎁 Invite 3 Friends & Get SummonPet Windows PC Free! (Creators: 30% Rev-Share)',
+            refBannerDesc: 'Create your personal referral link (?ref=yourname) in 3 seconds with zero sign-up and track live stats. Earn free Microsoft Store redeem codes or get a free OBS Creator Key + 30% partner share!',
+            refBannerBtn: '🎁 Create My Referral Link (3s) →',
+            refWelcomeCta: 'Start 3s Free Demo →',
             obsDesc: 'No green screen needed — paste <code>http://127.0.0.1:47821/overlay.html?obs=1</code> into an OBS Browser Source and your 3D pixel pet reacts live to your typing on Twitch &amp; YouTube. Monetized streaming is 100% welcome!',
             obsBtn: 'OBS Setup & FAQ →',
             fDemo: 'Web Demo',
@@ -999,6 +1049,7 @@
             navCompare: '無料猫との違い',
             navBeta: 'Androidベータ',
             navPricing: '価格 (買い切り)',
+            navInvite: '🎁 友達紹介',
             navObs: 'OBS配信',
             navSupport: 'サポート',
             trustPill: '✓ 月額サブスクなし · 自動課金なし · 一度のお迎えでずっと一緒',
@@ -1073,6 +1124,10 @@
             p3List: '<li>買い切り完全版 / オールインワンパック</li><li>虹の星明かりの庭 DLC &amp; 季節の部屋 DLC</li><li>Pro Vision AI 高精度召喚チケット（選択制）</li><li>ホーム画面3Dペット + 連動キーボード + ロック画面壁紙</li>',
             p3Btn: '🧪 Android無料ベータに参加 →',
             obsTitle: '🎥 配信者・VTuber向け OBS透過オーバーレイ（1分で導入）',
+            refBannerTitle: '🎁 友達3人紹介でWindows PC買い切り版が無料！（配信者30%パートナー報酬）',
+            refBannerDesc: '登録不要3秒で専用紹介リンク（?ref=お名前）を作成してリアルタイム集計！3人体験・ベータ参加で無料コード、配信者・VTuber様にはOBS無料キー＋紹介1件30%報酬を進呈します。',
+            refBannerBtn: '🎁 自分の紹介リンクを3秒で作る →',
+            refWelcomeCta: '3秒無料体験へ →',
             obsDesc: 'クロマキー不要！OBSブラウザソースに <code>http://127.0.0.1:47821/overlay.html?obs=1</code> を貼るだけで配信画面の隅に3Dドットペットが登場。YouTube・Twitchの収益化配信も大歓迎です！',
             obsBtn: 'OBS導入ガイド・FAQ →',
             fDemo: 'Web体験',
@@ -1105,7 +1160,7 @@
           try {
             var curQs = new URLSearchParams(window.location.search);
             var keep = [];
-            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+            ['utm_source', 'utm_medium', 'utm_campaign', 'ref', 'invite'].forEach(function (k) {
               if (curQs.get(k)) keep.push(k + '=' + encodeURIComponent(curQs.get(k)));
             });
             if (keep.length) carryUtm = '&' + keep.join('&');
@@ -1113,6 +1168,22 @@
           document.querySelectorAll('.play-demo-link').forEach(function (el) {
             el.setAttribute('href', './play/?lang=' + lang + carryUtm);
           });
+          document.querySelectorAll('.invite-nav-link').forEach(function (el) {
+            el.setAttribute('href', './invite.html?lang=' + lang);
+          });
+          var refCodeNow = window.SummonPetFunnel ? window.SummonPetFunnel.getRefCode() : '';
+          var refBar = document.getElementById('refWelcomeBar');
+          var refTxt = document.getElementById('refWelcomeText');
+          if (refCodeNow && refBar && refTxt) {
+            refBar.classList.add('show');
+            if (lang === 'ja') {
+              refTxt.textContent = '🎁 [' + refCodeNow + ']さんの招待で訪問されました！登録不要の3秒無料3D体験をお楽しみください。';
+            } else if (lang === 'en') {
+              refTxt.textContent = '🎁 Invited by [' + refCodeNow + ']! Enjoy the instant 3-second 3D demo & free extensions below.';
+            } else {
+              refTxt.textContent = '🎁 [' + refCodeNow + ']님의 초대로 오셨네요! 가입 없이 3초 무료 3D 체험과 초대 혜택을 바로 즐겨보세요.';
+            }
+          }
           var liveFrame = document.getElementById('inlineDemoFrame');
           if (liveFrame && liveFrame.dataset.loaded === '1') {
             liveFrame.src = './play/?lang=' + lang + '&webdemo=1' + carryUtm;

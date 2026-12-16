@@ -139,6 +139,11 @@
           <div class="kpi-val" id="kBeta">-</div>
           <div class="kpi-sub" id="kBetaSub">1단계 그룹 - → 2단계 Play -</div>
         </div>
+        <div class="kpi">
+          <div class="kpi-label">🎁 추천인 바이럴 (Referral)</div>
+          <div class="kpi-val" id="kRef">-</div>
+          <div class="kpi-sub" id="kRefSub">코드생성 - · 체험 - · 구매 - · 베타 -</div>
+        </div>
       </section>
 
       <section class="grid2">
@@ -175,6 +180,16 @@
         </div>
       </section>
 
+      <div class="card" style="margin-bottom: 16px;">
+        <h2>🎁 추천코드별 실시간 실적 조회 (어뷰징·보상 검수용)</h2>
+        <div class="controls" style="align-items: center;">
+          <input type="text" id="refLookupInput" placeholder="추천코드 입력 (예: mochi, pixel0200)" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:#0f1219; color:#f8fafc; font-size:13px; min-width:220px;" />
+          <button type="button" class="primary" id="refLookupBtn">실적 조회</button>
+          <a class="btn" href="./invite.html" target="_blank" rel="noopener noreferrer">🎁 초대 페이지 열기</a>
+          <span id="refLookupOut" style="font-size:13px; color:var(--accent); font-weight:700;"></span>
+        </div>
+      </div>
+
       <div class="card">
         <h2>🔗 외부 공식 대시보드 바로가기 (1클릭)</h2>
         <div class="controls">
@@ -205,6 +220,7 @@
         }
 
         var CHANNELS = [
+          { id: 'referral', name: '🎁 추천인 초대 (?ref=)' },
           { id: 'google', name: '🔍 Google 검색광고' },
           { id: 'youtube', name: '🎬 YouTube 쇼츠' },
           { id: 'threads', name: '🧵 Threads' },
@@ -254,7 +270,8 @@
             'act_inline_preview', 'act_demo_open', 'act_demo_interact',
             'act_msstore_total', 'act_msstore_landing', 'act_msstore_from_demo',
             'act_ext_chrome', 'act_ext_edge', 'act_send_pc',
-            'act_android_group', 'act_android_play'
+            'act_android_group', 'act_android_play',
+            'ref_codes_created', 'ref_total_visits', 'ref_total_demos', 'ref_total_buys', 'ref_total_betas'
           ];
           CHANNELS.forEach(function (c) {
             keys.push('src_' + c.id, 'demo_src_' + c.id, 'buy_' + c.id);
@@ -279,6 +296,8 @@
           document.getElementById('kFreeSub').textContent = 'Chrome ' + m.act_ext_chrome + ' · Edge ' + m.act_ext_edge + ' · PC전송 ' + m.act_send_pc;
           document.getElementById('kBeta').textContent = m.act_android_group.toLocaleString();
           document.getElementById('kBetaSub').textContent = '1단계 그룹 ' + m.act_android_group + ' → 2단계 Play ' + m.act_android_play;
+          document.getElementById('kRef').textContent = m.ref_total_visits.toLocaleString();
+          document.getElementById('kRefSub').textContent = '코드생성 ' + m.ref_codes_created + ' · 체험 ' + m.ref_total_demos + ' · 구매 ' + m.ref_total_buys + ' · 베타 ' + m.ref_total_betas;
 
           var cBody = document.getElementById('channelBody');
           cBody.innerHTML = CHANNELS.map(function (c) {
@@ -311,6 +330,19 @@
 
         updateOwnerToggle();
         document.getElementById('refreshBtn').addEventListener('click', loadAll);
+        document.getElementById('refLookupBtn').addEventListener('click', async function () {
+          var code = String(document.getElementById('refLookupInput').value || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+          var out = document.getElementById('refLookupOut');
+          if (!code) { out.textContent = '코드를 입력해 주세요.'; return; }
+          out.textContent = '조회 중...';
+          var r = await Promise.all([
+            getVal('ref_' + code + '_visits'),
+            getVal('ref_' + code + '_demos'),
+            getVal('ref_' + code + '_betas'),
+            getVal('ref_' + code + '_buys')
+          ]);
+          out.textContent = '[' + code + '] 방문 ' + r[0] + ' · 3초체험 ' + r[1] + ' · 베타 ' + r[2] + ' · 구매클릭 ' + r[3];
+        });
         loadAll();
       })();
     </script>

@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>서몬펫 (SummonPet) 친구 초대 · 크리에이터 추천인 프로그램</title>
+    <meta name="description" content="내 추천 링크로 친구를 초대하고 Windows PC 평생 소장판 무료 리딤 코드(₩12,400 상당) 또는 크리에이터 30% 제휴 혜택을 받으세요." />
+    <meta property="og:title" content="🎁 서몬펫 (SummonPet) 친구 초대 이벤트 — 3명 초대하면 PC 평생판 무료!" />
+    <meta property="og:description" content="내 추천 링크를 공유하고 실시간으로 초대 현황을 확인하세요. 친구 3명 체험 또는 크리에이터 제휴 시 무료 PC 코드 & 30% 수익 쉐어!" />
+    <meta property="og:image" content="https://yonggunyoung.github.io/summonpet/og-cover.png" />
+    <style>
+      :root {
+        --bg: #f7f3ec;
+        --ink: #26211e;
+        --muted: #6c6159;
+        --card: #fffdf9;
+        --border: rgba(38, 33, 30, 0.12);
+        --blue: #2563eb;
+        --green: #16a34a;
+        --gold: #eab308;
+        --night: #18181b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Hiragino Sans", "Yu Gothic UI", "Malgun Gothic", sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 22px 18px 68px; }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand { font-size: 19px; font-weight: 800; text-decoration: none; color: var(--ink); }
+      .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .lang-switch {
+        display: inline-flex;
+        background: #ece7dd;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+      }
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: #574e47;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .lang-btn.active { background: #18181b; color: #fff; }
+      .hero { text-align: center; padding: 28px 6px 20px; }
+      .pill {
+        display: inline-block;
+        background: #18181b;
+        color: #fde047;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      h1 { margin: 0 0 10px; font-size: clamp(24px, 4.2vw, 38px); line-height: 1.24; letter-spacing: -0.03em; }
+      .lead { max-width: 680px; margin: 0 auto 20px; color: var(--muted); font-size: 15px; }
+      .card {
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+        margin-bottom: 16px;
+        box-shadow: 0 10px 26px rgba(38, 33, 30, 0.06);
+      }
+      .card.dark {
+        background: var(--night);
+        color: #f8fafc;
+        border-color: rgba(250, 204, 21, 0.35);
+      }
+      .card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+      .input-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+      input[type="text"] {
+        flex: 1 1 220px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(38, 33, 30, 0.22);
+        font-size: 15px;
+        font-weight: 700;
+        background: #fff;
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 11px 16px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: #fff;
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.12s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn.primary { background: var(--blue); color: #fff; border-color: #1d4ed8; }
+      .btn.gold { background: #fde047; color: #18181b; border-color: #eab308; }
+      .btn.green { background: var(--green); color: #fff; border-color: #15803d; }
+      .btn.dark { background: #18181b; color: #fff; border-color: #18181b; }
+      .link-box {
+        background: #f1ede4;
+        border: 1.5px dashed rgba(38, 33, 30, 0.25);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        word-break: break-all;
+        margin-bottom: 12px;
+        font-weight: 700;
+      }
+      .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .toast {
+        display: none;
+        margin-top: 10px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #166534;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .toast.show { display: block; }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .stat {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 13px;
+        text-align: center;
+      }
+      .stat-label { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+      .stat-num { font-size: 26px; font-weight: 800; color: #fde047; margin-top: 4px; }
+      .progress-wrap {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        height: 12px;
+        overflow: hidden;
+        margin: 8px 0 6px;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #38bdf8, #4ade80, #fde047);
+        transition: width 0.35s ease;
+      }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .tier {
+        background: #fffdf9;
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .tier.best { border: 2px solid var(--blue); background: #f8fbff; }
+      .tier-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #1e293b;
+        margin-bottom: 8px;
+      }
+      .tier.best .tier-badge { background: #dbeafe; color: #1d4ed8; }
+      .tier h3 { margin: 0 0 6px; font-size: 16px; }
+      .tier p { margin: 0; font-size: 13.5px; color: var(--muted); }
+      .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    </style>
+    <script src="./funnel.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="./">🐾 <span data-i18n="brand">서몬펫 SummonPet</span></a>
+        <div class="header-right">
+          <a class="btn" href="./" data-i18n="backHome">← 메인으로</a>
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <span class="pill" data-i18n="pill">🎁 REFERRAL &amp; CREATOR PARTNER PROGRAM</span>
+        <h1 data-i18n-html="heroTitle">친구 3명만 초대해도<br />Windows PC 평생 소장판 무료!</h1>
+        <p class="lead" data-i18n="heroLead">
+          회원가입 없이 3초 만에 나만의 추천 링크를 만드세요. 친구가 내 링크로 3초 체험·안드로이드 베타·구매에 참여하면 실시간으로 카운트가 올라가고, 조건 달성 시 정식판 무료 코드 또는 30% 수익 쉐어를 드립니다.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="step1Title">1️⃣ 3초 만에 내 추천 링크 만들기</h2>
+        <div class="input-row">
+          <input type="text" id="codeInput" maxlength="20" placeholder="영문/숫자 닉네임 입력 (예: mochi, cat77)" />
+          <button type="button" class="btn primary" id="createBtn" data-i18n="createBtn">내 초대 링크 생성</button>
+          <button type="button" class="btn" id="randomBtn" data-i18n="randomBtn">🎲 자동 생성</button>
+        </div>
+        <div class="link-box" id="refLinkBox">https://yonggunyoung.github.io/summonpet/?ref=nyang</div>
+        <div class="share-row">
+          <button type="button" class="btn gold" id="copyMsgBtn" data-i18n="copyMsgBtn">📋 추천 문구 + 링크 통째로 복사</button>
+          <button type="button" class="btn" id="copyUrlBtn" data-i18n="copyUrlBtn">🔗 링크만 복사</button>
+          <button type="button" class="btn green" id="nativeShareBtn" data-i18n="shareBtn">💬 카톡 / 모바일 바로 공유</button>
+          <a class="btn dark" id="threadsShareBtn" target="_blank" rel="noopener noreferrer">🧵 Threads 공유</a>
+          <a class="btn dark" id="xShareBtn" target="_blank" rel="noopener noreferrer">𝕏 X 공유</a>
+        </div>
+        <div class="toast" id="toastBox">✓ 복사되었습니다! 친구나 커뮤니티에 붙여넣어 주세요.</div>
+        <div class="note" data-i18n="antiSelf">※ 공정한 집계를 위해 본인 브라우저에서 본인 링크를 누른 클릭은 자동 제외됩니다.</div>
+      </section>
+
+      <section class="card dark">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <h2 style="margin:0;" data-i18n="liveTitle">2️⃣ 내 추천코드 실시간 현황 (<span id="activeCodeLbl">-</span>)</h2>
+          <button type="button" class="btn gold" id="refreshStatsBtn" style="padding:7px 12px; font-size:12.5px;" data-i18n="refreshBtn">↻ 실시간 새로고침</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-label" data-i18n="stVisit">초대 방문</div>
+            <div class="stat-num" id="stVisitVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" data-i18n="stDemo">3초 체험 완료</div>
+            <div class="stat-num" id="stDemoVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" data-i18n="stBeta">Android 베타 참여</div>
+            <div class="stat-num" id="stBetaVal">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" data-i18n="stBuy">MS Store 구매 이동</div>
+            <div class="stat-num" id="stBuyVal">0</div>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="goalBar"></div></div>
+        <div style="font-size:13px; color:#cbd5e1; margin-bottom:14px;" id="goalText">목표 1단계: 친구 3명 체험 또는 베타 3명 참여 시 Windows PC 평생 소장판 무료 코드 증정!</div>
+        <div class="share-row">
+          <a class="btn gold" id="claimMailBtn" href="mailto:tripnavikr@gmail.com" data-i18n="claimBtn">🎁 달성 보상 / 크리에이터 무료 키 신청하기 →</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="tierTitle">3️⃣ 추천인 · 크리에이터 보상 혜택 안내</h2>
+        <div class="tiers">
+          <div class="tier">
+            <span class="tier-badge" data-i18n="t1Badge">친구 초대 미션</span>
+            <h3 data-i18n="t1Title">🎁 3명 초대 → PC 정식판 무료 코드</h3>
+            <p data-i18n="t1Desc">내 추천 링크로 친구 <strong>3명 이상 3초 체험 + 1명 구매</strong>(또는 <strong>Android 무료 베타 3명 가입</strong>) 달성 시 Microsoft Store 공식 무료 리딤 코드(₩12,400 상당)를 24시간 내 발송해 드립니다.</p>
+          </div>
+          <div class="tier best">
+            <span class="tier-badge" data-i18n="t2Badge">유튜버 · 스트리머 · 블로거</span>
+            <h3 data-i18n="t2Title">🎥 크리에이터 무료 지원 + 30% 수익 쉐어</h3>
+            <p data-i18n="t2Desc">OBS 투명 방송·쇼츠·블로그 리뷰를 올려주시는 크리에이터께 <strong>PC 정식판 무료 키 + 시청자 나눔 코드 2장</strong>을 즉시 지원하고, 전용 추천 링크 구매 건당 <strong>30%(₩3,700)</strong> 파트너 정산을 제공합니다.</p>
+          </div>
+          <div class="tier">
+            <span class="tier-badge" data-i18n="t3Badge">초대받은 친구 혜택</span>
+            <h3 data-i18n="t3Title">🐾 친구 전용 환영 체험 &amp; 무료 확장</h3>
+            <p data-i18n="t3Desc">초대 링크로 들어온 친구는 가입 없이 즉시 <strong>3D 픽셀 고양이 3초 체험</strong> + Chrome/Edge 무료 확장 + Android 무료 비공개 베타 우선 참여 혜택을 받습니다.</p>
+          </div>
+        </div>
+        <div class="note" data-i18n="ruleNote">※ 어뷰징 방지를 위해 보상 신청 시 실시간 초대 로그 및 스토어 참여 확인 후 이메일로 코드를 발급합니다. 문의: tripnavikr@gmail.com</div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        var NS = 'summonpet-funnel-202612';
+        var BASE = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+        var activeLang = 'ko';
+
+        var I18N = {
+          ko: {
+            brand: '서몬펫 SummonPet',
+            backHome: '← 메인으로',
+            pill: '🎁 REFERRAL & CREATOR PARTNER PROGRAM',
+            heroTitle: '친구 3명만 초대해도<br />Windows PC 평생 소장판 무료!',
+            heroLead: '회원가입 없이 3초 만에 나만의 추천 링크를 만드세요. 친구가 내 링크로 3초 체험·안드로이드 베타·구매에 참여하면 실시간으로 카운트가 올라가고, 조건 달성 시 정식판 무료 코드 또는 30% 수익 쉐어를 드립니다.',
+            step1Title: '1️⃣ 3초 만에 내 추천 링크 만들기',
+            createBtn: '내 초대 링크 생성',
+            randomBtn: '🎲 자동 생성',
+            copyMsgBtn: '📋 추천 문구 + 링크 통째로 복사',
+            copyUrlBtn: '🔗 링크만 복사',
+            shareBtn: '💬 카톡 / 모바일 바로 공유',
+            antiSelf: '※ 공정한 집계를 위해 본인 브라우저에서 본인 링크를 누른 클릭은 자동 제외됩니다.',
+            liveTitle: '2️⃣ 내 추천코드 실시간 현황',
+            refreshBtn: '↻ 실시간 새로고침',
+            stVisit: '초대 방문',
+            stDemo: '3초 체험 완료',
+            stBeta: 'Android 베타 참여',
+            stBuy: 'MS Store 구매 이동',
+            claimBtn: '🎁 달성 보상 / 크리에이터 무료 키 신청하기 →',
+            tierTitle: '3️⃣ 추천인 · 크리에이터 보상 혜택 안내',
+            t1Badge: '친구 초대 미션',
+            t1Title: '🎁 3명 초대 → PC 정식판 무료 코드',
+            t1Desc: '내 추천 링크로 친구 3명 이상 3초 체험 + 1명 구매(또는 Android 무료 베타 3명 가입) 달성 시 Microsoft Store 공식 무료 리딤 코드(₩12,400 상당)를 24시간 내 발송해 드립니다.',
+            t2Badge: '유튜버 · 스트리머 · 블로거',
+            t2Title: '🎥 크리에이터 무료 지원 + 30% 수익 쉐어',
+            t2Desc: 'OBS 투명 방송·쇼츠·블로그 리뷰를 올려주시는 크리에이터께 PC 정식판 무료 키 + 시청자 나눔 코드 2장을 즉시 지원하고, 전용 추천 링크 구매 건당 30%(₩3,700) 파트너 정산을 제공합니다.',
+            t3Badge: '초대받은 친구 혜택',
+            t3Title: '🐾 친구 전용 환영 체험 & 무료 확장',
+            t3Desc: '초대 링크로 들어온 친구는 가입 없이 즉시 3D 픽셀 고양이 3초 체험 + Chrome/Edge 무료 확장 + Android 무료 비공개 베타 우선 참여 혜택을 받습니다.',
+            ruleNote: '※ 어뷰징 방지를 위해 보상 신청 시 실시간 초대 로그 및 스토어 참여 확인 후 이메일로 코드를 발급합니다. 문의: tripnavikr@gmail.com',
+            shareMsg: function (url) {
+              return '야근/공부할 때 모니터 위에서 타자 같이 쳐주는 3D 도트 고양이 <서몬펫> 🐾\n설치 없이 3초 만에 내 고양이 사진으로 체험해봐! (월구독 0원)\n👉 ' + url;
+            }
+          },
+          en: {
+            brand: 'SummonPet',
+            backHome: '← Back to Home',
+            pill: '🎁 REFERRAL & CREATOR PARTNER PROGRAM',
+            heroTitle: 'Invite 3 Friends & Unlock<br />SummonPet Windows PC Free!',
+            heroLead: 'Generate your personal referral link in 3 seconds with zero sign-up. Track live clicks, 3-second demo plays, beta joins, and store visits in real time — earn free Microsoft Store redeem codes or 30% creator rev-share!',
+            step1Title: '1️⃣ Create Your Referral Link (3 Seconds)',
+            createBtn: 'Create My Link',
+            randomBtn: '🎲 Random Code',
+            copyMsgBtn: '📋 Copy Invite Text + Link',
+            copyUrlBtn: '🔗 Copy Link Only',
+            shareBtn: '💬 Share Now',
+            antiSelf: 'Note: Self-clicks from your own browser are automatically excluded to keep counts fair.',
+            liveTitle: '2️⃣ Live Referral Dashboard',
+            refreshBtn: '↻ Refresh Live',
+            stVisit: 'Invited Visits',
+            stDemo: '3s Demo Plays',
+            stBeta: 'Android Beta Joins',
+            stBuy: 'MS Store Clicks',
+            claimBtn: '🎁 Claim Reward / Request Creator Key →',
+            tierTitle: '3️⃣ Referral & Creator Rewards',
+            t1Badge: 'Friend Mission',
+            t1Title: '🎁 3 Friends → Free PC Redeem Code',
+            t1Desc: 'When 3+ friends try the 3s demo & 1 buys (or 3 friends join our Android Beta) via your link, claim a free Microsoft Store redeem code ($9.99 value) within 24h.',
+            t2Badge: 'YouTubers · Streamers · VTubers',
+            t2Title: '🎥 Free OBS Edition + 30% Partner Share',
+            t2Desc: 'Show SummonPet on stream, Shorts, or a blog and get a free Windows PC key + 2 giveaway codes for your viewers + 30% revenue share per referred sale.',
+            t3Badge: 'Friend Welcome Perk',
+            t3Title: '🐾 Instant 3s Demo + Free Extensions',
+            t3Desc: 'Invited friends get an instant zero-install 3D pet demo, free Chrome/Edge extensions, and priority Android Closed Beta access.',
+            ruleNote: 'All claims are verified against live aggregate stats & store records before issuing codes. Contact: tripnavikr@gmail.com',
+            shareMsg: function (url) {
+              return 'Found a 60fps 3D pixel cat that slaps keys with you on your Windows taskbar (zero subscriptions!) 🐾 Try the 3-second browser demo here:\n👉 ' + url;
+            }
+          },
+          ja: {
+            brand: 'サモンペット SummonPet',
+            backHome: '← トップへ戻る',
+            pill: '🎁 友達紹介・クリエイター紹介プログラム',
+            heroTitle: '友達3人を紹介するだけで<br />Windows PC買い切り版が無料！',
+            heroLead: '登録不要・3秒で専用紹介リンクを作成できます。友達が3秒体験や購入に進むとリアルタイムで集計され、条件達成でMicrosoft Store無料コードまたはクリエイター30%報酬を進呈します。',
+            step1Title: '1️⃣ 3秒で自分専用の紹介リンクを作成',
+            createBtn: '紹介リンクを作成',
+            randomBtn: '🎲 自動作成',
+            copyMsgBtn: '📋 紹介文＋リンクをコピー',
+            copyUrlBtn: '🔗 リンクのみコピー',
+            shareBtn: '💬 LINE・SNSで共有',
+            antiSelf: '※ 公平な集計のため、ご自身のブラウザからの自己クリックは自動除外されます。',
+            liveTitle: '2️⃣ 紹介コード リアルタイム実績',
+            refreshBtn: '↻ 最新に更新',
+            stVisit: '紹介訪問数',
+            stDemo: '3秒デモ体験',
+            stBeta: 'Androidベータ参加',
+            stBuy: 'MS Store移動',
+            claimBtn: '🎁 特典コード・配信者無料キーを申請 →',
+            tierTitle: '3️⃣ 紹介・クリエイター特典のご案内',
+            t1Badge: '友達紹介ミッション',
+            t1Title: '🎁 3人紹介 → PC版無料引き換えコード',
+            t1Desc: '紹介リンク経由で友達3人以上が3秒体験＋1人購入（またはAndroidベータ3人参加）達成で、Microsoft Store公式無料コード（¥1,150相当）を24時間以内にお届けします。',
+            t2Badge: '配信者・VTuber・ブロガー様',
+            t2Title: '🎥 配信用PC版無料提供＋30%パートナー報酬',
+            t2Desc: 'OBS透過配信やShorts・ブログでご紹介いただける方にPC買い切り版無料キー＋視聴者プレゼント用2本を進呈し、紹介購入1件につき30%報酬をご案内します。',
+            t3Badge: '招待されたお友達特典',
+            t3Title: '🐾 登録不要の3秒体験＆無料拡張',
+            t3Desc: '招待リンクから訪問したお友達は、登録不要で3Dドット猫の3秒体験・Chrome/Edge無料拡張・Android無料ベータにすぐ参加できます。',
+            ruleNote: '※ 不正防止のため、申請時にリアルタイム実績を確認のうえメールにてコードを発行します。連絡先: tripnavikr@gmail.com',
+            shareMsg: function (url) {
+              return 'タイピングに合わせて画面の上で前足パタパタする3Dドット猫「サモンペット」🐾 登録不要で3秒ブラウザ体験できるよ！（買い切り・月額なし）\n👉 ' + url;
+            }
+          }
+        };
+
+        function cleanCode(raw) {
+          return String(raw || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+        }
+
+        function getVal(key) {
+          return fetch(BASE + encodeURIComponent(key), { mode: 'cors' })
+            .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+            .then(function (d) { return Number(d && d.value) || 0; })
+            .catch(function () { return 0; });
+        }
+
+        function currentCode() {
+          var v = cleanCode(document.getElementById('codeInput').value);
+          return v.length >= 2 ? v : 'nyang';
+        }
+
+        function buildRefUrl(code) {
+          var langPart = activeLang === 'ko' ? '' : '&lang=' + activeLang;
+          return 'https://yonggunyoung.github.io/summonpet/?ref=' + encodeURIComponent(code) + langPart;
+        }
+
+        function showToast(msg) {
+          var t = document.getElementById('toastBox');
+          t.textContent = msg;
+          t.classList.add('show');
+          window.setTimeout(function () { t.classList.remove('show'); }, 3000);
+        }
+
+        function applyLang(lang) {
+          if (!I18N[lang]) lang = 'ko';
+          activeLang = lang;
+          var d = I18N[lang];
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n');
+            if (d[k]) el.textContent = d[k];
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n-html');
+            if (d[k]) el.innerHTML = d[k];
+          });
+          document.querySelectorAll('.lang-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+          });
+          renderCodeUI(currentCode(), false);
+        }
+
+        async function refreshCodeStats(code) {
+          var lbl = document.getElementById('activeCodeLbl');
+          if (lbl) lbl.textContent = code;
+          var vals = await Promise.all([
+            getVal('ref_' + code + '_visits'),
+            getVal('ref_' + code + '_demos'),
+            getVal('ref_' + code + '_betas'),
+            getVal('ref_' + code + '_buys')
+          ]);
+          var v = vals[0], dm = vals[1], bt = vals[2], by = vals[3];
+          document.getElementById('stVisitVal').textContent = v;
+          document.getElementById('stDemoVal').textContent = dm;
+          document.getElementById('stBetaVal').textContent = bt;
+          document.getElementById('stBuyVal').textContent = by;
+
+          var score = Math.min(3, Math.max(dm, bt));
+          var pct = Math.min(100, Math.round((score / 3) * 100));
+          document.getElementById('goalBar').style.width = pct + '%';
+          var goalEl = document.getElementById('goalText');
+          if (score >= 3 || by >= 1) {
+            goalEl.textContent = '🎉 축하합니다! 보상 조건에 근접/달성했습니다 (체험 ' + dm + ' · 베타 ' + bt + ' · 구매이동 ' + by + '). 아래 버튼으로 바로 신청하세요!';
+          } else {
+            goalEl.textContent = '진행도 ' + score + '/3명 — 친구 ' + (3 - score) + '명만 더 체험 또는 베타 참여하면 무료 코드 신청 가능!';
+          }
+
+          var subj = encodeURIComponent('[SummonPet 추천인 보상/파트너 신청] 코드: ' + code);
+          var body = encodeURIComponent(
+            '추천 코드: ' + code + '\n' +
+            '추천 링크: ' + buildRefUrl(code) + '\n' +
+            '현재 실시간 집계: 방문 ' + v + ' / 3초체험 ' + dm + ' / Android베타 ' + bt + ' / 구매이동 ' + by + '\n\n' +
+            '신청 유형 (선택): [ ] 친구 초대 PC 무료 코드  [ ] 크리에이터 무료 키 + 30% 제휴\n' +
+            '채널/활동 링크 (크리에이터인 경우): \n'
+          );
+          document.getElementById('claimMailBtn').setAttribute('href', 'mailto:tripnavikr@gmail.com?subject=' + subj + '&body=' + body);
+        }
+
+        function renderCodeUI(code, saveOwn) {
+          var c = cleanCode(code) || 'nyang';
+          document.getElementById('codeInput').value = c;
+          if (saveOwn) {
+            try { localStorage.setItem('sp_my_ref_code', c); } catch (e) {}
+            if (window.SummonPetFunnel) window.SummonPetFunnel.trackRefCodeCreated(c);
+          }
+          var url = buildRefUrl(c);
+          document.getElementById('refLinkBox').textContent = url;
+          var msg = I18N[activeLang].shareMsg(url);
+          document.getElementById('threadsShareBtn').href = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(msg);
+          document.getElementById('xShareBtn').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg);
+          refreshCodeStats(c);
+        }
+
+        document.getElementById('createBtn').addEventListener('click', function () {
+          var c = cleanCode(document.getElementById('codeInput').value);
+          if (c.length < 2) {
+            showToast('영문/숫자 2자 이상 입력해 주세요 (예: mochi77)');
+            return;
+          }
+          renderCodeUI(c, true);
+          showToast('✓ 나만의 추천 링크가 생성되었습니다: ?ref=' + c);
+        });
+
+        document.getElementById('randomBtn').addEventListener('click', function () {
+          var words = ['mochi', 'nyang', 'churu', 'pixel', 'shiba', 'corgi', 'cat', 'paw'];
+          var pick = words[Math.floor(Math.random() * words.length)] + Math.floor(100 + Math.random() * 900);
+          renderCodeUI(pick, true);
+          showToast('✓ 추천 코드 ' + pick + ' 생성 완료!');
+        });
+
+        document.getElementById('copyMsgBtn').addEventListener('click', function () {
+          var url = buildRefUrl(currentCode());
+          var msg = I18N[activeLang].shareMsg(url);
+          navigator.clipboard.writeText(msg).then(function () {
+            showToast('✓ 추천 문구 + 초대 링크가 복사되었습니다!');
+          });
+        });
+
+        document.getElementById('copyUrlBtn').addEventListener('click', function () {
+          var url = buildRefUrl(currentCode());
+          navigator.clipboard.writeText(url).then(function () {
+            showToast('✓ 추천 링크가 복사되었습니다: ' + url);
+          });
+        });
+
+        document.getElementById('nativeShareBtn').addEventListener('click', function () {
+          var url = buildRefUrl(currentCode());
+          var msg = I18N[activeLang].shareMsg(url);
+          if (navigator.share) {
+            navigator.share({ title: 'SummonPet (서몬펫)', text: msg, url: url }).catch(function () {});
+          } else {
+            navigator.clipboard.writeText(msg).then(function () {
+              showToast('✓ 공유 문구가 복사되었습니다! 카톡/SNS에 붙여넣어 주세요.');
+            });
+          }
+        });
+
+        document.getElementById('refreshStatsBtn').addEventListener('click', function () {
+          refreshCodeStats(currentCode());
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+        });
+
+        // Init from ?code= or saved local code
+        var qs = new URLSearchParams(window.location.search);
+        var qLang = (qs.get('lang') || '').toLowerCase().slice(0, 2);
+        var qCode = cleanCode(qs.get('code') || qs.get('ref'));
+        var savedCode = '';
+        try { savedCode = cleanCode(localStorage.getItem('sp_my_ref_code')); } catch (e) {}
+        if (!qCode && !savedCode) {
+          savedCode = 'mochi' + Math.floor(100 + Math.random() * 900);
+        }
+        document.getElementById('codeInput').value = qCode || savedCode;
+        applyLang(I18N[qLang] ? qLang : ((navigator.language || '').startsWith('ja') ? 'ja' : (navigator.language || '').startsWith('en') ? 'en' : 'ko'));
+      })();
+    </script>
+  </body>
+</html>

@@ -24,8 +24,61 @@
     <link rel="modulepreload" crossorigin href="./assets/lucide-vendor-6C2bYh38.js">
     <link rel="modulepreload" crossorigin href="./assets/core-room-nTQ8rtdt.js">
     <link rel="stylesheet" crossorigin href="./assets/main--Pv0N0HA.css">
+    <!-- Google tag (gtag.js · SummonPet Google Ads AW-18628781603) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18628781603"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18628781603');
+    </script>
+    <!-- Meta Pixel Code (SummonPet Website · ID 1099172566477062) -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1099172566477062');
+      fbq('track', 'ViewContent', { content_name: 'SummonPet Live 3D Demo' });
+    </script>
+    <script src="../funnel.js"></script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        if (window.SummonPetFunnel) window.SummonPetFunnel.trackDemoOpen();
+        var interacted = false;
+        function onInteract() {
+          if (interacted) return;
+          interacted = true;
+          if (window.SummonPetFunnel) window.SummonPetFunnel.trackDemoInteract();
+        }
+        window.addEventListener('pointerdown', onInteract, { passive: true });
+        window.addEventListener('keydown', onInteract, { passive: true });
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('apps.microsoft.com/detail/9PBKJDJXRLZP') !== -1) {
+            if (window.SummonPetFunnel) window.SummonPetFunnel.trackMsStoreClick('demo');
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'InitiateCheckout', { content_name: 'SummonPet MS Store From Live Demo' });
+            }
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'begin_checkout', { items: [{ item_name: 'SummonPet MS Store From Live Demo' }] });
+            }
+          } else if (href.indexOf('summonpet-android-testers') !== -1) {
+            if (window.SummonPetFunnel) window.SummonPetFunnel.trackAndroidBeta('group');
+          } else if (href.indexOf('apps/testing/com.mochinyang.app') !== -1) {
+            if (window.SummonPetFunnel) window.SummonPetFunnel.trackAndroidBeta('play');
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

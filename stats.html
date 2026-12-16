@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SummonPet 실시간 반응 · 전환 퍼널 대시보드</title>
+    <style>
+      :root {
+        --bg: #0f1219;
+        --panel: #171c26;
+        --border: rgba(255, 255, 255, 0.1);
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #facc15;
+        --blue: #38bdf8;
+        --green: #4ade80;
+        --rose: #fb7185;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 18px 60px; }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+      }
+      h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+      .sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+      button, a.btn {
+        background: #232a38;
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 13px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button.primary { background: #2563eb; border-color: #3b82f6; }
+      button.active-toggle { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .kpi {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+      .kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.03em; }
+      .kpi-sub { font-size: 12px; color: var(--muted); }
+      .kpi.highlight { border-color: rgba(250, 204, 21, 0.45); background: linear-gradient(180deg, #1d2230, #161b25); }
+      .kpi.highlight .kpi-val { color: var(--accent); }
+      .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 16px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 800; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); text-align: left; }
+      th { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      tr:last-child td { border-bottom: none; }
+      .bar-row { margin-bottom: 10px; }
+      .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+      .bar-track { height: 9px; background: rgba(255, 255, 255, 0.07); border-radius: 999px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #4ade80); }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--blue);
+      }
+      .pill.win { background: rgba(74, 222, 128, 0.15); color: var(--green); }
+      .note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>🐾 SummonPet 실시간 반응 · 전환 퍼널 대시보드</h1>
+          <div class="sub" id="statusLine">실시간 집계 로딩 중... (개인정보 수집 0% · 익명 합계 카운터)</div>
+        </div>
+        <div class="controls">
+          <button type="button" id="ownerToggleBtn">내 기기 집계 제외: OFF</button>
+          <button type="button" class="primary" id="refreshBtn">↻ 새로고침</button>
+          <a class="btn" href="./?notrack=1">랜딩 보기 (집계 제외)</a>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">총 랜딩 방문 (누적)</div>
+          <div class="kpi-val" id="kVisit">-</div>
+          <div class="kpi-sub" id="kVisitSplit">PC - · 모바일 -</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">3초 라이브 체험 / 인터랙션</div>
+          <div class="kpi-val" id="kDemo">-</div>
+          <div class="kpi-sub" id="kDemoSub">체험 진입률 -% · 실제 터치 -</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">🪟 MS Store 구매 버튼 클릭</div>
+          <div class="kpi-val" id="kBuy">-</div>
+          <div class="kpi-sub" id="kBuySub">전환율 -% (랜딩 - · 체험후 -)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">🌐 무료 확장 / 📱 PC 전송</div>
+          <div class="kpi-val" id="kFree">-</div>
+          <div class="kpi-sub" id="kFreeSub">Chrome - · Edge - · PC전송 -</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">🧪 Android 베타 클릭</div>
+          <div class="kpi-val" id="kBeta">-</div>
+          <div class="kpi-sub" id="kBetaSub">1단계 그룹 - → 2단계 Play -</div>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <h2>📊 유입 채널별 반응 &amp; 구매 클릭 효율</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>채널</th>
+                <th class="num">방문</th>
+                <th class="num">체험</th>
+                <th class="num">MS구매클릭</th>
+                <th class="num">구매클릭률</th>
+              </tr>
+            </thead>
+            <tbody id="channelBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>📅 최근 3일 일별 추이 (KST) &amp; 언어 분포</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>날짜 (KST)</th>
+                <th class="num">방문</th>
+                <th class="num">3초 체험</th>
+                <th class="num">MS구매클릭</th>
+              </tr>
+            </thead>
+            <tbody id="dailyBody"></tbody>
+          </table>
+          <div style="margin-top: 16px;" id="langBars"></div>
+        </div>
+      </section>
+
+      <div class="card">
+        <h2>🔗 외부 공식 대시보드 바로가기 (1클릭)</h2>
+        <div class="controls">
+          <a class="btn" href="https://partner.microsoft.com/en-us/dashboard/products/9PBKJDJXRLZP/analytics/overview" target="_blank" rel="noopener noreferrer">🪟 Microsoft Partner Center 매출</a>
+          <a class="btn" href="https://ads.google.com/" target="_blank" rel="noopener noreferrer">🔍 Google 검색광고</a>
+          <a class="btn" href="https://business.facebook.com/billing_hub/payment_activity?asset_id=161080180654002" target="_blank" rel="noopener noreferrer">💳 Meta 결제 내역</a>
+          <a class="btn" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=161080180654002" target="_blank" rel="noopener noreferrer">📣 Meta 캠페인</a>
+          <a class="btn" href="https://studio.youtube.com/channel/UCym4vUNbX_eX-stawmpnr9Q/videos/short" target="_blank" rel="noopener noreferrer">🎬 YouTube PIXEL 02:00</a>
+          <a class="btn" href="https://play.google.com/console/" target="_blank" rel="noopener noreferrer">🧪 Google Play 테스터</a>
+        </div>
+        <div class="note">
+          ※ 이 페이지는 2026-12-16 개편 시점부터 집계됩니다. 대표님 기기에서 테스트할 때는 상단 <strong>[내 기기 집계 제외: ON]</strong>을 켜두시면 실제 외부 유입 반응만 깨끗하게 볼 수 있습니다.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var NS = 'summonpet-funnel-202612';
+        var BASE = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+
+        function kstDateOffset(daysAgo) {
+          var d = new Date(Date.now() + 9 * 3600000 - daysAgo * 86400000);
+          return {
+            label: d.toISOString().slice(0, 10),
+            key: d.toISOString().slice(0, 10).replace(/-/g, '')
+          };
+        }
+
+        var CHANNELS = [
+          { id: 'google', name: '🔍 Google 검색광고' },
+          { id: 'youtube', name: '🎬 YouTube 쇼츠' },
+          { id: 'threads', name: '🧵 Threads' },
+          { id: 'x', name: '𝕏 X (트위터)' },
+          { id: 'meta', name: '📣 Meta 광고' },
+          { id: 'facebook', name: '📘 Facebook' },
+          { id: 'reddit', name: '🤖 Reddit' },
+          { id: 'direct', name: '🌐 직접 / 기타' }
+        ];
+
+        function getVal(key) {
+          return fetch(BASE + encodeURIComponent(key), { mode: 'cors' })
+            .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
+            .then(function (d) { return Number(d && d.value) || 0; })
+            .catch(function () { return 0; });
+        }
+
+        function pct(a, b) {
+          if (!b) return '0.0%';
+          return ((a / b) * 100).toFixed(1) + '%';
+        }
+
+        function updateOwnerToggle() {
+          var btn = document.getElementById('ownerToggleBtn');
+          var on = false;
+          try { on = localStorage.getItem('sp_owner_notrack') === '1'; } catch (e) {}
+          btn.textContent = on ? '내 기기 집계 제외: ON ✓' : '내 기기 집계 제외: OFF';
+          btn.classList.toggle('active-toggle', on);
+        }
+
+        document.getElementById('ownerToggleBtn').addEventListener('click', function () {
+          try {
+            if (localStorage.getItem('sp_owner_notrack') === '1') {
+              localStorage.removeItem('sp_owner_notrack');
+            } else {
+              localStorage.setItem('sp_owner_notrack', '1');
+            }
+          } catch (e) {}
+          updateOwnerToggle();
+        });
+
+        async function loadAll() {
+          document.getElementById('statusLine').textContent = '실시간 카운터 조회 중...';
+          var days = [kstDateOffset(0), kstDateOffset(1), kstDateOffset(2)];
+          var keys = [
+            'visit_total', 'visit_desktop', 'visit_mobile', 'visit_ko', 'visit_ja', 'visit_en',
+            'act_inline_preview', 'act_demo_open', 'act_demo_interact',
+            'act_msstore_total', 'act_msstore_landing', 'act_msstore_from_demo',
+            'act_ext_chrome', 'act_ext_edge', 'act_send_pc',
+            'act_android_group', 'act_android_play'
+          ];
+          CHANNELS.forEach(function (c) {
+            keys.push('src_' + c.id, 'demo_src_' + c.id, 'buy_' + c.id);
+          });
+          days.forEach(function (d) {
+            keys.push('day_' + d.key + '_visits', 'day_' + d.key + '_demos', 'day_' + d.key + '_msstore');
+          });
+
+          var vals = await Promise.all(keys.map(getVal));
+          var m = {};
+          keys.forEach(function (k, i) { m[k] = vals[i]; });
+
+          var visit = m.visit_total;
+          var demoTotal = m.act_demo_open + m.act_inline_preview;
+          document.getElementById('kVisit').textContent = visit.toLocaleString();
+          document.getElementById('kVisitSplit').textContent = 'PC ' + m.visit_desktop + ' · 모바일 ' + m.visit_mobile;
+          document.getElementById('kDemo').textContent = demoTotal.toLocaleString();
+          document.getElementById('kDemoSub').textContent = '진입률 ' + pct(demoTotal, visit) + ' · 실제 터치 ' + m.act_demo_interact + ' (인라인 ' + m.act_inline_preview + ')';
+          document.getElementById('kBuy').textContent = m.act_msstore_total.toLocaleString();
+          document.getElementById('kBuySub').textContent = '전환율 ' + pct(m.act_msstore_total, visit) + ' (랜딩 ' + m.act_msstore_landing + ' · 체험후 ' + m.act_msstore_from_demo + ')';
+          document.getElementById('kFree').textContent = (m.act_ext_chrome + m.act_ext_edge + m.act_send_pc).toLocaleString();
+          document.getElementById('kFreeSub').textContent = 'Chrome ' + m.act_ext_chrome + ' · Edge ' + m.act_ext_edge + ' · PC전송 ' + m.act_send_pc;
+          document.getElementById('kBeta').textContent = m.act_android_group.toLocaleString();
+          document.getElementById('kBetaSub').textContent = '1단계 그룹 ' + m.act_android_group + ' → 2단계 Play ' + m.act_android_play;
+
+          var cBody = document.getElementById('channelBody');
+          cBody.innerHTML = CHANNELS.map(function (c) {
+            var v = m['src_' + c.id], dm = m['demo_src_' + c.id], b = m['buy_' + c.id];
+            var rate = pct(b, v);
+            var cls = b > 0 ? 'pill win' : 'pill';
+            return '<tr><td>' + c.name + '</td><td class="num">' + v + '</td><td class="num">' + dm + '</td><td class="num"><strong>' + b + '</strong></td><td class="num"><span class="' + cls + '">' + rate + '</span></td></tr>';
+          }).join('');
+
+          var dBody = document.getElementById('dailyBody');
+          dBody.innerHTML = days.map(function (d, idx) {
+            var tag = idx === 0 ? ' (오늘)' : idx === 1 ? ' (어제)' : '';
+            return '<tr><td>' + d.label + tag + '</td><td class="num">' + m['day_' + d.key + '_visits'] + '</td><td class="num">' + m['day_' + d.key + '_demos'] + '</td><td class="num"><strong>' + m['day_' + d.key + '_msstore'] + '</strong></td></tr>';
+          }).join('');
+
+          var langTotal = Math.max(1, m.visit_ko + m.visit_ja + m.visit_en);
+          var langs = [
+            { name: '🇰🇷 한국어 (KO)', val: m.visit_ko },
+            { name: '🇯🇵 일본어 (JA)', val: m.visit_ja },
+            { name: '🇺🇸 영어 (EN)', val: m.visit_en }
+          ];
+          document.getElementById('langBars').innerHTML = langs.map(function (l) {
+            var p = ((l.val / langTotal) * 100).toFixed(0);
+            return '<div class="bar-row"><div class="bar-head"><span>' + l.name + '</span><span>' + l.val + ' (' + p + '%)</span></div><div class="bar-track"><div class="bar-fill" style="width:' + p + '%"></div></div></div>';
+          }).join('');
+
+          var nowKst = new Date(Date.now() + 9 * 3600000).toISOString().replace('T', ' ').slice(0, 19) + ' KST';
+          document.getElementById('statusLine').textContent = '마지막 업데이트: ' + nowKst + ' · 개인정보 0% 익명 실시간 집계';
+        }
+
+        updateOwnerToggle();
+        document.getElementById('refreshBtn').addEventListener('click', loadAll);
+        loadAll();
+      })();
+    </script>
+  </body>
+</html>

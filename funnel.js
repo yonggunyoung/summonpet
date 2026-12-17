@@ -119,8 +119,15 @@
       if (sessionStorage.getItem(sessionKey)) return;
       sessionStorage.setItem(sessionKey, '1');
     } catch (e) {}
+    // Stagger requests by 280ms so public Abacus counter never rate-limits simultaneous bursts
     for (var i = 0; i < counterKeys.length; i++) {
-      hit(counterKeys[i]);
+      (function (k, delay) {
+        if (delay === 0) {
+          hit(k);
+        } else {
+          window.setTimeout(function () { hit(k); }, delay);
+        }
+      })(counterKeys[i], i * 280);
     }
   }
 

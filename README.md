@@ -16,7 +16,7 @@
 | **Windows PC (Microsoft Store — Korea 한국어)** | **₩12,400** (구독 없음 평생 소장) | https://apps.microsoft.com/detail/9PBKJDJXRLZP?hl=ko-KR&gl=KR |
 | **Chrome Web Store Extension** | **Free** | https://chromewebstore.google.com/detail/mdhfdokgolojifcjfmkmblfhicajmldk |
 | **Microsoft Edge Add-on** | **Free** | https://microsoftedge.microsoft.com/addons/detail/ogephgablpljanmbkflhjplngbgjjgno |
-| **Android Closed Beta (Google Play)** | **Free Beta** (Join Group → Opt-in) | [1. Join Group](https://groups.google.com/g/summonpet-android-testers) · [2. Install Beta](https://play.google.com/apps/testing/com.mochinyang.app) |
+| **Android (Google Play)** | Free with optional in-app purchases | [Install SummonPet](https://play.google.com/store/apps/details?id=com.mochinyang.app) |
 
 ---
 
